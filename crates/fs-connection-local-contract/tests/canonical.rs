@@ -34,6 +34,7 @@ fn parts() -> StampParts {
         issued: ticks(1_000),
         expiry: ticks(301_000),
         rights_epoch: 12,
+        word: None,
         nonce: (1..=16).collect(),
         protected: Vec::new(),
     }
@@ -45,7 +46,10 @@ fn sample() -> Stamp {
 
 /// The bytes of `sample()`, field by field behind a four-byte length (see the module doc of `canonical`). The layout is the
 /// one of the first draft; only the home text differs (an absolute reference now, not a bare path).
-const GOLDEN: &str = "020000000a706572736f6e3a6b616c00000001010000000761692d736561740000000a706572736f6e3a6f72690000000a706572736f6e3a6f726900000001010000000761692d73656174000000076f626a656374730000001066696c653a2f2f2f686f6d652f6b616c00000010abababababababababababababababab00000004000003e8000000040000109200000008000000000000006300000006626f6f742d350000000800000000000003e80000000800000000000497c800000008000000000000000c000000100102030405060708090a0b0c0d0e0f10";
+const GOLDEN: &str = "020000000a706572736f6e3a6b616c00000001010000000761692d736561740000000a706572736f6e3a6f72690000000a706572736f6e3a6f726900000001010000000761692d73656174000000076f626a656374730000001066696c653a2f2f2f686f6d652f6b616c00000010abababababababababababababababab00000004000003e8000000040000109200000008000000000000006300000006626f6f742d350000000800000000000003e80000000800000000000497c800000008000000000000000c00000000000000100102030405060708090a0b0c0d0e0f10";
+
+/// The same stamp bound to the command `workflow/list` (a field of 13 bytes where `GOLDEN` has an empty one).
+const GOLDEN_WORD: &str = "020000000a706572736f6e3a6b616c00000001010000000761692d736561740000000a706572736f6e3a6f72690000000a706572736f6e3a6f726900000001010000000761692d73656174000000076f626a656374730000001066696c653a2f2f2f686f6d652f6b616c00000010abababababababababababababababab00000004000003e8000000040000109200000008000000000000006300000006626f6f742d350000000800000000000003e80000000800000000000497c800000008000000000000000c0000000d776f726b666c6f772f6c697374000000100102030405060708090a0b0c0d0e0f10";
 
 fn hex(bytes: &[u8]) -> String {
     use std::fmt::Write;
@@ -108,4 +112,20 @@ fn the_signature_is_not_part_of_the_bytes() {
     assert_eq!(encode(&signed).unwrap(), encode(&sample()).unwrap());
     let back = decode(&encode(&signed).unwrap()).unwrap();
     assert_eq!(back.protected(), &[] as &[u8]);
+}
+
+#[test]
+fn the_golden_vector_with_a_bound_word_is_pinned() {
+    use fs_connection_local_contract::StampedWord;
+    use fs_core_value::{CommandWord, ModuleName};
+    let bound = StampedWord::new(
+        ModuleName::parse("workflow").unwrap(),
+        CommandWord::parse("list").unwrap(),
+    );
+    let stamp = Stamp::from_parts(StampParts {
+        word: Some(bound),
+        ..parts()
+    });
+    assert_eq!(hex(&encode(&stamp).unwrap()), GOLDEN_WORD);
+    assert_eq!(decode(&encode(&stamp).unwrap()).unwrap(), stamp);
 }

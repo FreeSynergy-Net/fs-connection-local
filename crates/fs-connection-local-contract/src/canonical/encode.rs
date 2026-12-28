@@ -2,7 +2,7 @@
 //!
 //! Pattern: Builder - writes the fields in their one fixed order.
 
-use crate::{Acting, Stamp};
+use crate::{Acting, Stamp, StampedWord};
 use fs_core_time::Ticks;
 use fs_core_value::{CheckedName, Reference};
 
@@ -76,6 +76,13 @@ pub fn encode(stamp: &Stamp) -> Result<Vec<u8>, StampError> {
     field(&mut out, &millis(stamp.issued())?.to_be_bytes())?;
     field(&mut out, &millis(stamp.expiry())?.to_be_bytes())?;
     field(&mut out, &stamp.rights_epoch().to_be_bytes())?;
+    field(
+        &mut out,
+        stamp
+            .word()
+            .map_or_else(String::new, StampedWord::canonical)
+            .as_bytes(),
+    )?;
     field(&mut out, stamp.nonce())?;
     if stamp.nonce().len() != NONCE_LEN {
         return Err(StampError::BadNonce);

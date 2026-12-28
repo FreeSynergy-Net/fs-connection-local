@@ -7,8 +7,10 @@ mod acting;
 mod actor;
 mod peer;
 mod stamp;
+mod word;
 
 pub use acting::{ACTING_WORDS, Acting};
 pub use actor::ActorId;
 pub use peer::ConnectionId;
 pub use stamp::{Stamp, StampParts};
+pub use word::StampedWord;

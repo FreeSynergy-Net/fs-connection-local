@@ -35,6 +35,7 @@ fn parts() -> StampParts {
         issued: ticks(1_000),
         expiry: ticks(301_000),
         rights_epoch: 12,
+        word: None,
         nonce: (1..=16).collect(),
         protected: Vec::new(),
     }
@@ -76,6 +77,7 @@ fn trailing_bytes_are_refused() {
 #[test]
 fn an_over_long_field_is_refused_both_ways() {
     let stamp = Stamp::from_parts(StampParts {
+        word: None,
         nonce: vec![0; MAX_FIELD + 1],
         ..parts()
     });
@@ -179,6 +181,7 @@ fn the_boot_id_is_one_to_sixty_four_plain_characters() {
 
 fn with_nonce(length: usize) -> Stamp {
     Stamp::from_parts(StampParts {
+        word: None,
         nonce: vec![7; length],
         ..parts()
     })

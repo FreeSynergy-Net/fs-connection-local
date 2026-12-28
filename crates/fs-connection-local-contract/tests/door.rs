@@ -113,6 +113,7 @@ fn parts() -> StampParts {
         issued: Ticks::since_boot(Duration::from_secs(10)),
         expiry: Ticks::since_boot(Duration::from_secs(310)),
         rights_epoch: 7,
+        word: None,
         nonce: vec![1, 2, 3],
         protected: vec![4, 5],
     }

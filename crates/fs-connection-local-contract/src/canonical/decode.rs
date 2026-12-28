@@ -7,7 +7,7 @@ use std::time::Duration;
 use crate::names::{HostName, ParticipantName};
 use fs_os_contract::PeerFacts;
 
-use crate::{Acting, ConnectionId, Stamp, StampParts};
+use crate::{Acting, ConnectionId, Stamp, StampParts, StampedWord};
 use fs_core_time::{BootId, Ticks};
 use fs_core_value::{CheckedName, Reference};
 
@@ -92,6 +92,7 @@ pub fn decode(bytes: &[u8]) -> Result<Stamp, StampError> {
     let issued = r.ticks()?;
     let expiry = r.ticks()?;
     let rights_epoch = u64::from_be_bytes(r.array()?);
+    let word = r.optional(StampedWord::parse)?;
     let nonce = r.field()?.to_vec();
     if nonce.len() != NONCE_LEN {
         return Err(StampError::BadNonce);
@@ -115,6 +116,7 @@ pub fn decode(bytes: &[u8]) -> Result<Stamp, StampError> {
         issued,
         expiry,
         rights_epoch,
+        word,
         nonce,
         protected: Vec::new(),
     }))

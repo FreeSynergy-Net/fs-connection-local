@@ -6,6 +6,7 @@
 use crate::names::{HostName, ParticipantName};
 use fs_os_contract::PeerFacts;
 
+use super::StampedWord;
 use crate::{Acting, ConnectionId};
 use fs_core_time::{BootId, Ticks};
 use fs_core_value::Reference;
@@ -46,6 +47,9 @@ pub struct StampParts {
     pub expiry: Ticks,
     /// The rights epoch it was issued under.
     pub rights_epoch: u64,
+    /// The one command the stamp is bound to (module and word), when it is bound to one: the stamp of an AI seat session names the
+    /// command the door judged, and a host refuses any other. `None` = bound to no command.
+    pub word: Option<StampedWord>,
     /// The nonce.
     pub nonce: Vec<u8>,
     /// The signature bytes (Ed25519); opaque here.
@@ -165,6 +169,12 @@ impl Stamp {
     #[must_use]
     pub const fn rights_epoch(&self) -> u64 {
         self.parts.rights_epoch
+    }
+
+    /// The command the stamp is bound to, when it is bound to one.
+    #[must_use]
+    pub const fn word(&self) -> Option<&StampedWord> {
+        self.parts.word.as_ref()
     }
 
     /// The nonce.
