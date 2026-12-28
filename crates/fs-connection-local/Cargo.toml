@@ -1,0 +1,24 @@
+[package]
+name = "fs-connection-local"
+description = "The connector of the core: it carries a call between two processes over a Unix socket in strict frames, tells the client the id of its connection, measures the peer once, and hands a handler a call only after the door client verified its stamp"
+version.workspace = true
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+authors = ["FreeSynergy <support@freesynergy.net>"]
+repository = "https://github.com/FreeSynergy-Net/fs-connection-local"
+publish = ["freesynergy"]
+
+[lints.rust]
+unsafe_code = "forbid"
+# The fakes of fs-os-contract are the rustc cfg `fs_os_fake`, set only by a test run (RUSTFLAGS).
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fs_os_fake)'] }
+
+[dependencies]
+fs-connection-local-contract = { version = "0.1.0", path = "../fs-connection-local-contract" }
+# The node of this build: the peer part measures the peer once, and `random` makes the connection id.
+fs-os-contract = { version = "0.1.0", registry = "freesynergy" }
+fs-os-unix-peer = { version = "0.1.0", registry = "freesynergy" }
+
+[dev-dependencies]
+fs-core-time = { version = "0.4.0", registry = "freesynergy" }
