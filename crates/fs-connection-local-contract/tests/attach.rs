@@ -44,10 +44,14 @@ fn a_description_names_the_program_and_the_version_the_host_runs() {
 #[test]
 fn the_attachment_has_no_write_word() {
     let schema = include_str!("../schema/attach.capnp");
+    // a word of an interface reads `name @N (` ; a field of a struct reads `name @N :Type`
     let words: Vec<&str> = schema
         .lines()
-        .filter(|line| line.starts_with("  ") && line.contains(" @") && line.contains('('))
-        .filter_map(|line| line.split_whitespace().next())
+        .map(str::split_whitespace)
+        .filter_map(|mut parts| {
+            let (name, number, open) = (parts.next()?, parts.next()?, parts.next()?);
+            (number.starts_with('@') && open.starts_with('(')).then_some(name)
+        })
         .collect();
     assert_eq!(
         words,
