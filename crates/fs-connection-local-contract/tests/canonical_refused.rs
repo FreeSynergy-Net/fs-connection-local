@@ -49,7 +49,7 @@ fn sample() -> Stamp {
 #[test]
 fn a_wrong_version_is_refused() {
     let mut bytes = encode(&sample()).unwrap();
-    for wrong in [0, 1, 3] {
+    for wrong in [0, 1, 2, 4] {
         bytes[0] = wrong;
         assert_eq!(decode(&bytes), Err(StampError::WrongVersion));
     }
@@ -164,7 +164,7 @@ fn the_boot_id_is_one_to_sixty_four_plain_characters() {
         + (4 + 7)
         + (4 + 16)
         + (4 + 16)
-        + 8
+        + (4 + 9)
         + 8
         + 12;
     for bad in ["", "has space", "\u{fc}n\u{ef}", &"a".repeat(65)] {
