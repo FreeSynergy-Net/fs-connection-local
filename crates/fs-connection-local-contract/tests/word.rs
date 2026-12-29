@@ -32,9 +32,9 @@ fn stamp(bound: Option<StampedWord>) -> Stamp {
         audience: HostName::parse("objects").unwrap(),
         home: None,
         peer: PeerFacts {
-            uid: 1000,
+            user: fs_core_os::UserId::from_unix_uid(1000),
             pid: 4242,
-            started: ticks(99),
+            started: fs_core_os::ProcessStart::from_raw(99),
         },
         connection: ConnectionId::from_bytes([0xAB; 16]),
         boot: BootId::parse("boot-5").unwrap(),

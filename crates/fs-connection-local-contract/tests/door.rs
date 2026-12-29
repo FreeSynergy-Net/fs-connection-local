@@ -104,9 +104,9 @@ fn parts() -> StampParts {
         audience: HostName::parse("object-host").unwrap(),
         home: None,
         peer: PeerFacts {
-            uid: 1000,
+            user: fs_core_os::UserId::from_unix_uid(1000),
             pid: 42,
-            started: Ticks::since_boot(Duration::from_secs(5)),
+            started: fs_core_os::ProcessStart::from_raw(5),
         },
         connection: ConnectionId::from_bytes([9; 16]),
         boot: BootId::parse("boot-1").unwrap(),
@@ -129,7 +129,10 @@ fn a_stamp_reads_back_what_it_was_made_of() {
     assert_eq!(stamp.seat().map(ParticipantName::as_str), Some("claude-1"));
     assert!(stamp.delegated().is_some() && stamp.home().is_none());
     assert_eq!(stamp.audience().as_str(), "object-host");
-    assert_eq!((stamp.peer().uid, stamp.peer().pid), (1000, 42));
+    assert_eq!(
+        (stamp.peer().user.clone(), stamp.peer().pid),
+        (fs_core_os::UserId::from_unix_uid(1000), 42)
+    );
     assert_eq!(stamp.connection().as_bytes(), &[9; 16]);
     assert_eq!(stamp.boot().as_str(), "boot-1");
     assert!(stamp.issued() < stamp.expiry());

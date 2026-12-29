@@ -12,7 +12,7 @@ fn a_stamp_keeps_every_field() {
     let mut message = new_message();
     {
         let mut stamp = message.init_root::<stamp::Builder>();
-        stamp.set_version(2);
+        stamp.set_version(3);
         stamp.set_caller("person:kal");
         stamp.set_acting(Acting::Ai);
         stamp.set_seat("ai-seat");
@@ -22,9 +22,9 @@ fn a_stamp_keeps_every_field() {
         stamp.set_audience("fs-core-objects");
         stamp.reborrow().init_connection().set_lo(77);
         let mut peer = stamp.reborrow().init_peer();
-        peer.set_uid(1000);
+        peer.set_user("unix:1000");
         peer.set_pid(4242);
-        peer.set_pid_start_ticks(99);
+        peer.set_process_start(99);
         stamp.set_boot_id("boot-5");
         stamp.set_issued(1_000);
         stamp.set_expiry(301_000);
@@ -34,7 +34,7 @@ fn a_stamp_keeps_every_field() {
     }
     let reader = over_the_wire(&message);
     let stamp = reader.get_root::<stamp::Reader>().unwrap();
-    assert_eq!(stamp.get_version(), 2);
+    assert_eq!(stamp.get_version(), 3);
     assert_eq!(stamp.get_caller().unwrap().to_str().unwrap(), "person:kal");
     assert_eq!(stamp.get_acting().unwrap(), Acting::Ai);
     assert_eq!(
@@ -52,7 +52,7 @@ fn a_stamp_keeps_every_field() {
     );
     assert_eq!(stamp.get_connection().unwrap().get_lo(), 77);
     assert_eq!(stamp.get_peer().unwrap().get_pid(), 4242);
-    assert_eq!(stamp.get_peer().unwrap().get_pid_start_ticks(), 99);
+    assert_eq!(stamp.get_peer().unwrap().get_process_start(), 99);
     assert_eq!(stamp.get_boot_id().unwrap().to_str().unwrap(), "boot-5");
     assert_eq!(stamp.get_expiry(), 301_000);
     assert_eq!(stamp.get_rights_epoch(), 12);

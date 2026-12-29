@@ -69,9 +69,9 @@ pub fn encode(stamp: &Stamp) -> Result<Vec<u8>, StampError> {
             .as_bytes(),
     )?;
     field(&mut out, stamp.connection().as_bytes())?;
-    field(&mut out, &stamp.peer().uid.to_be_bytes())?;
+    field(&mut out, stamp.peer().user.to_text().as_bytes())?;
     field(&mut out, &stamp.peer().pid.to_be_bytes())?;
-    field(&mut out, &millis(stamp.peer().started)?.to_be_bytes())?;
+    field(&mut out, &stamp.peer().started.to_be_bytes())?;
     field(&mut out, stamp.boot().as_str().as_bytes())?;
     field(&mut out, &millis(stamp.issued())?.to_be_bytes())?;
     field(&mut out, &millis(stamp.expiry())?.to_be_bytes())?;

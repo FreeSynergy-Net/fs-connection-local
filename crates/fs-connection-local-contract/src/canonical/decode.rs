@@ -5,7 +5,7 @@
 use std::time::Duration;
 
 use crate::names::{HostName, ParticipantName};
-use fs_core_os::PeerFacts;
+use fs_core_os::{PeerFacts, ProcessStart, UserId};
 
 use crate::{Acting, ConnectionId, Stamp, StampParts, StampProgram, StampedWord};
 use fs_core_time::{BootId, Ticks};
@@ -85,9 +85,9 @@ pub fn decode(bytes: &[u8]) -> Result<Stamp, StampError> {
     let audience = r.text()?;
     let home = r.optional(|t| Reference::parse(t).ok())?;
     let connection = ConnectionId::from_bytes(r.array::<16>()?);
-    let uid = u32::from_be_bytes(r.array()?);
+    let user = UserId::from_text(&r.text()?).ok_or(StampError::BadValue)?;
     let pid = u32::from_be_bytes(r.array()?);
-    let started = r.ticks()?;
+    let started = ProcessStart::from_be_bytes(r.array()?);
     let boot = BootId::parse(&r.text()?).map_err(|_| StampError::BadBootId)?;
     let issued = r.ticks()?;
     let expiry = r.ticks()?;
@@ -118,7 +118,7 @@ pub fn decode(bytes: &[u8]) -> Result<Stamp, StampError> {
         principal: Reference::parse(&principal).map_err(|_| StampError::BadValue)?,
         audience: HostName::parse(&audience).map_err(|_| StampError::BadValue)?,
         home,
-        peer: PeerFacts { uid, pid, started },
+        peer: PeerFacts { user, pid, started },
         connection,
         boot,
         issued,

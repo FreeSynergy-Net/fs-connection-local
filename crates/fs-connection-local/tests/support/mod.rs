@@ -23,9 +23,9 @@ pub fn ms(millis: u64) -> Ticks {
 
 pub fn peer() -> PeerFacts {
     PeerFacts {
-        uid: 1000,
+        user: fs_core_os::UserId::from_unix_uid(1000),
         pid: 42,
-        started: ms(5),
+        started: fs_core_os::ProcessStart::from_raw(5),
     }
 }
 
@@ -102,9 +102,9 @@ impl Audit for Record {
 /// A fake node whose peer answer is chosen by the test (`same_user` says whether the peer is "me"). Needs the fake cfg.
 pub fn fake(answer: Result<PeerFacts, Refusal>, same_user: bool) -> FakeNode {
     let me = match &answer {
-        Ok(facts) if same_user => facts.uid,
-        Ok(facts) => facts.uid.wrapping_add(1),
-        Err(_) => 0,
+        Ok(facts) if same_user => facts.user.clone(),
+        Ok(_) => fs_core_os::UserId::from_unix_uid(1001),
+        Err(_) => fs_core_os::UserId::from_unix_uid(0),
     };
     FakeNode::new(answer, Err(Refusal::Away(AwayReason::NoSuspendCount))).with_me(me)
 }
