@@ -10,6 +10,8 @@
 //! * [`names`] - the names only the contract needs (the generic values and names are in `fs-core-value`); [`Stamp`], [`Acting`],
 //!   the value shapes of the door stamp (plain unchecked data; the boot-time facts `BootId`, `Ticks`, `TicksSource` are in `fs-core-time`)
 //! * [`instance_capnp`] - the single-instance socket of a program window
+//! * [`attach_capnp`] - a frontend attaches to a running program host (`Host`, `Attachment`, `Hello`, `Described`): descriptions and
+//!   records only, no scene, no pixels and no write path
 //! * [`common_capnp`] - ids, times, cursors, problems, byte capabilities, conditions
 //!
 //! The wire carries names as text. Checked name types are the caller's job; a later head adds typed accessors.
@@ -70,3 +72,6 @@ pub mod stamp_capnp;
 #[rustfmt::skip]
 #[allow(clippy::all, clippy::pedantic, unused_parens, dead_code, missing_docs)]
 pub mod instance_capnp;
+#[rustfmt::skip]
+#[allow(clippy::all, clippy::pedantic, unused_parens, dead_code, missing_docs)]
+pub mod attach_capnp;

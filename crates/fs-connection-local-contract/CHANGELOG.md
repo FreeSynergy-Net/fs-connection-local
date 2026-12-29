@@ -2,6 +2,8 @@
 
 ## 0.1.0
 
+Added (AI-written, Claude Sonnet 5.5): `attach.capnp` (`Host.attach(hello)` gives an `Attachment` with `description`, `viewSession`, the read-only `page`, `changes` and `watch`, and `detach`): the one seam between a program host and a frontend that attaches to it, with committed generated code (`attach_capnp`). No write path: the commands of the person go through the door as before.
+
 Changed (breaking): Origin (AI-written, Claude Sonnet 5.5; breaking, security class; joins `fs-door-stamp/2` in place while no repo is tagged): the stamp carries the kind and the seat of the actor that started its chain (`StampParts::origin_acting`, `origin_seat`, `Stamp::origin_acting()`, `Stamp::origin_seat()`; schema `originActing @16`, `originSeat @17`). For a stamp that is not a run they are its own `acting` and `seat`; a run copies them from its parent. The origin is never `Run`: the encoder and the decoder refuse it (`StampError::BadOrigin`). The AI mark and the AI ceiling read the origin, never `acting`. The golden vector is regenerated, the old one is gone.
 
 Changed (breaking): principal (AI-written, Claude Sonnet 5.5; breaking, security class): the stamp carries the principal, the person who gave the order or is accountable for it (`StampParts::principal`, `Stamp::principal()`, schema field `principal @15`). The canonical bytes are `fs-door-stamp/2`: version byte 2, the principal field right after `delegated`, domain tag `fs-door-stamp/2`; version 1 is refused (`WrongVersion`); a stamp without a principal does not read back. The rules (a person acting alone is its own principal; `delegated` set means principal equals it; AI, machine and run get it from the door's records) are checked in the door client and set in the door service, not here.
