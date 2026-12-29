@@ -1,4 +1,4 @@
 # The neighbours that are not in the index yet, by the exact sha of the owner's pushed commit (patch-by-sha CI; removed when they are indexed).
 [patch.freesynergy]
-fs-core-os = { git = "https://github.com/FreeSynergy-Net/fs-os-root", rev = "0625693613ad67fd8a416515570df125bea55cf9" }
+fs-core-os = { git = "https://github.com/FreeSynergy-Net/fs-core-os", rev = "0625693613ad67fd8a416515570df125bea55cf9" }
 fs-os-unix-peer = { git = "https://github.com/FreeSynergy-Net/fs-os-unix", rev = "b036a0083c38b144ddb363a9d5f7e78fe716b47a" }
