@@ -27,8 +27,12 @@ struct RecordView {
   kind     @5 :Text;                                # record kind from the STORE row, never from the module; empty = not named (an old row)
 }
 
-# Why a page is empty although nothing failed: a problem kind word and the name of a shared text.
-struct Notice { kind @0 :Text; text @1 :Text; }
+# A thing that is not built yet, by its kind word (`word`, `form`, `scope`, `kind`, `block`, `setting`, `format`) and its existing name.
+struct FeatureKey { kind @0 :Text; name @1 :Text; }
+
+# Why a page is empty or partial although nothing failed: a problem kind word and the name of a shared text. `feature` names what is not
+# built when the kind is `not-built`; unset for every other kind.
+struct Notice { kind @0 :Text; text @1 :Text; feature @2 :FeatureKey; }
 
 struct Page {
   records @0 :List(RecordView);
@@ -40,6 +44,7 @@ struct Page {
   may     @4 :List(Text);                           # commands this person may run on the SET (for example `task.create`)
   next    @5 :Common.Cursor;                        # empty = the end
   notice  @6 :Notice;                               # unset = an ordinary page; set = empty on purpose
+  notices @7 :List(Notice);                         # notices that come WITH data (a half served page); empty = none
 }
 
 # What a write made or changed; both texts empty = no record (for example a delete).

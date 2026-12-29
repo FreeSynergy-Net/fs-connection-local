@@ -33,6 +33,7 @@ mod door;
 mod hello;
 mod level;
 pub mod names;
+mod not_built;
 mod refused;
 mod window_state;
 mod wire;
@@ -41,6 +42,10 @@ mod words;
 pub use door::{ACTING_WORDS, Acting, ActorId, ConnectionId, Stamp, StampParts};
 pub use hello::{HelloAnswerError, hello_answer, read_hello_answer};
 pub use level::LEVEL;
+pub use not_built::{
+    FEATURE_KIND_KEY, FEATURE_NAME_KEY, FEATURE_NAME_MAX, FeatureKey, FeatureKind, NOT_BUILT,
+    NOTICE_TEXT,
+};
 pub use refused::{REFUSED_OLD_OPTIONS, RefusedOption};
 pub use window_state::WindowState;
 pub use wire::{
