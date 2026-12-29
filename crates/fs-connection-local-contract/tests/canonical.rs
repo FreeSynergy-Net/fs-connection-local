@@ -153,7 +153,7 @@ fn the_golden_vector_with_a_program_is_pinned() {
 
 #[test]
 fn a_windows_user_and_a_process_start_round_trip_as_their_own_bytes() {
-    let sid = fs_core_os::UserId::from_sid(&[1, 1, 0, 0, 0, 0, 0, 5, 18, 0, 0, 0]).unwrap();
+    let sid = fs_core_os::UserId::from_text("sid:010100000000000512000000").unwrap();
     let stamp = Stamp::from_parts(StampParts {
         peer: PeerFacts {
             user: sid.clone(),

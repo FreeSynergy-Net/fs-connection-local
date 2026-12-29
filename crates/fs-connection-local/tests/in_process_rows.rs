@@ -85,7 +85,7 @@ fn serve_on(mut link: Link, accepted: Accepted) -> (u32, Served) {
 /// The pair of this process.
 fn pair() -> Wire {
     let (host, client) = in_process().unwrap();
-    let accepted = *host.accepted();
+    let accepted = host.accepted().clone();
     let pid = accepted.facts().peer.pid;
     let served = std::thread::spawn(move || {
         let echo = Echo::default();

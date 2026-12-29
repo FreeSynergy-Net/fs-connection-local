@@ -18,7 +18,7 @@ pub struct Signed {
 }
 
 /// What THIS host knows about a connection from its OWN socket: never taken from a message.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ConnectionFacts {
     /// The random 128-bit id the host made at accept.
     pub connection: ConnectionId,
@@ -34,7 +34,7 @@ pub struct ConnectionFacts {
 ///     fs_connection_local::Accepted { facts }
 /// }
 /// ```
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 pub struct Accepted {
     facts: ConnectionFacts,
 }

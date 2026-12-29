@@ -2,6 +2,7 @@
 
 ## Unreleased (rename)
 
+- Changed (AI-written, Claude Sonnet 5.5; breaking, security class): the stamp is `fs-door-stamp/3` (version byte 3). The peer user is the text of `UserId::to_text` (`unix:<id>` or `sid:<hex>`), read back with `UserId::from_text` (anything that is not exactly what `to_text` writes is `BadValue`), and the peer start is the 8 bytes of the opaque `ProcessStart` (it is no longer boot ticks); the contract of `fs-core-os` holds a Windows peer. `schema/stamp.capnp` carries them (`Peer { user, pid, processStart }`) and gains `word`, `programPackage` and `programVersion` (the canonical bytes had them already); the generated code is regenerated. `ConnectionFacts` and `Accepted` are no longer `Copy` (a user is not a number). `fs-door-stamp/2` is refused by every reader.
 - Changed (BREAKING, AI-written, Claude Sonnet 5.5): the crates of the old repo `fs-core-connector` are renamed without alias or re-export: `fs-core-connector` is now `fs-connection-local`, `fs-core-contract` is now `fs-connection-local-contract`, `fs-core-contract-regenerate` is now `fs-connection-local-contract-regenerate`. `fs-core-install-plan` left for the repo `fs-module-packages` (crate `fs-packages-install-plan`). Version stays 0.1.0 (nothing was tagged). The lines below keep the old names as history.
 
 ## Unreleased (OS split)
