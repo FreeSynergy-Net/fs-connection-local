@@ -6,7 +6,7 @@
 use crate::names::{HostName, ParticipantName};
 use fs_os_contract::PeerFacts;
 
-use super::StampedWord;
+use super::{StampProgram, StampedWord};
 use crate::{Acting, ConnectionId};
 use fs_core_time::{BootId, Ticks};
 use fs_core_value::Reference;
@@ -50,6 +50,9 @@ pub struct StampParts {
     /// The one command the stamp is bound to (module and word), when it is bound to one: the stamp of an AI seat session names the
     /// command the door judged, and a host refuses any other. `None` = bound to no command.
     pub word: Option<StampedWord>,
+    /// The program that asked (the installed package id and its version), when the door knows it: made by the door from its own
+    /// measurement of the image against the installed catalog, never a value the client sends.
+    pub program: Option<StampProgram>,
     /// The nonce.
     pub nonce: Vec<u8>,
     /// The signature bytes (Ed25519); opaque here.
@@ -175,6 +178,12 @@ impl Stamp {
     #[must_use]
     pub const fn word(&self) -> Option<&StampedWord> {
         self.parts.word.as_ref()
+    }
+
+    /// The program that asked, when the door knows it.
+    #[must_use]
+    pub const fn program(&self) -> Option<&StampProgram> {
+        self.parts.program.as_ref()
     }
 
     /// The nonce.

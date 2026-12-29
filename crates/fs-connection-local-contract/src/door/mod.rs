@@ -6,11 +6,13 @@
 mod acting;
 mod actor;
 mod peer;
+mod program;
 mod stamp;
 mod word;
 
 pub use acting::{ACTING_WORDS, Acting};
 pub use actor::ActorId;
 pub use peer::ConnectionId;
+pub use program::StampProgram;
 pub use stamp::{Stamp, StampParts};
 pub use word::StampedWord;

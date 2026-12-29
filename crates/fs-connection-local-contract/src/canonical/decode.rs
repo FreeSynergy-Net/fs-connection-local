@@ -7,9 +7,9 @@ use std::time::Duration;
 use crate::names::{HostName, ParticipantName};
 use fs_os_contract::PeerFacts;
 
-use crate::{Acting, ConnectionId, Stamp, StampParts, StampedWord};
+use crate::{Acting, ConnectionId, Stamp, StampParts, StampProgram, StampedWord};
 use fs_core_time::{BootId, Ticks};
-use fs_core_value::{CheckedName, Reference};
+use fs_core_value::{CheckedName, PackageName, Reference, Version};
 
 use super::{MAX_FIELD, NONCE_LEN, StampError, VERSION, acting_from_code};
 
@@ -97,6 +97,14 @@ pub fn decode(bytes: &[u8]) -> Result<Stamp, StampError> {
     if nonce.len() != NONCE_LEN {
         return Err(StampError::BadNonce);
     }
+    let package = r.optional(|t| PackageName::parse(t).ok())?;
+    let version = r.optional(|t| Version::parse(t).ok())?;
+    // there is no half program: both or none
+    let program = match (package, version) {
+        (Some(package), Some(version)) => Some(StampProgram::new(package, version)),
+        (None, None) => None,
+        _ => return Err(StampError::BadValue),
+    };
     if !r.0.is_empty() {
         return Err(StampError::TrailingBytes);
     }
@@ -117,6 +125,7 @@ pub fn decode(bytes: &[u8]) -> Result<Stamp, StampError> {
         expiry,
         rights_epoch,
         word,
+        program,
         nonce,
         protected: Vec::new(),
     }))

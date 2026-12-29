@@ -87,5 +87,17 @@ pub fn encode(stamp: &Stamp) -> Result<Vec<u8>, StampError> {
     if stamp.nonce().len() != NONCE_LEN {
         return Err(StampError::BadNonce);
     }
+    // appended after the nonce: an absent program is two empty fields
+    let (package, version) = stamp.program().map_or_else(
+        || (String::new(), String::new()),
+        |program| {
+            (
+                program.package().as_str().to_owned(),
+                program.version().to_string(),
+            )
+        },
+    );
+    field(&mut out, package.as_bytes())?;
+    field(&mut out, version.as_bytes())?;
     Ok(out)
 }

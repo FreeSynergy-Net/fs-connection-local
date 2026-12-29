@@ -36,6 +36,7 @@ fn parts() -> StampParts {
         expiry: ticks(301_000),
         rights_epoch: 12,
         word: None,
+        program: None,
         nonce: (1..=16).collect(),
         protected: Vec::new(),
     }
@@ -78,6 +79,7 @@ fn trailing_bytes_are_refused() {
 fn an_over_long_field_is_refused_both_ways() {
     let stamp = Stamp::from_parts(StampParts {
         word: None,
+        program: None,
         nonce: vec![0; MAX_FIELD + 1],
         ..parts()
     });
@@ -182,6 +184,7 @@ fn the_boot_id_is_one_to_sixty_four_plain_characters() {
 fn with_nonce(length: usize) -> Stamp {
     Stamp::from_parts(StampParts {
         word: None,
+        program: None,
         nonce: vec![7; length],
         ..parts()
     })
@@ -199,16 +202,18 @@ fn only_a_sixteen_byte_nonce_is_accepted_on_encode() {
 fn only_a_sixteen_byte_nonce_is_accepted_on_decode() {
     // the nonce is the last field: rewrite its length prefix and body
     let good = encode(&sample()).unwrap();
-    let at = good.len() - (4 + 16);
+    let at = good.len() - (4 + 16) - 8; // the nonce, then the two empty program fields
     for bad in [0usize, 15, 17] {
         let mut bytes = good[..at].to_vec();
         bytes.extend_from_slice(&u32::try_from(bad).unwrap().to_be_bytes());
         bytes.extend(std::iter::repeat_n(7u8, bad));
+        bytes.extend_from_slice(&[0; 8]);
         assert_eq!(decode(&bytes), Err(StampError::BadNonce), "{bad}");
     }
     let mut bytes = good[..at].to_vec();
     bytes.extend_from_slice(&16u32.to_be_bytes());
     bytes.extend_from_slice(&[7; 16]);
+    bytes.extend_from_slice(&[0; 8]);
     assert_eq!(decode(&bytes).unwrap(), with_nonce(16));
 }
 
@@ -245,4 +250,43 @@ fn an_origin_seat_that_is_no_participant_name_is_refused_on_reading() {
     let mut bytes = encode(&sample()).unwrap();
     bytes[at + 4..at + 4 + 7].copy_from_slice(b"AI-SEAT");
     assert_eq!(decode(&bytes), Err(StampError::BadValue));
+}
+
+#[test]
+fn a_half_program_is_refused_on_reading_and_a_bad_value_too() {
+    use fs_connection_local_contract::StampProgram;
+    use fs_core_value::{PackageName, Version};
+    let program = StampProgram::new(
+        PackageName::parse("tasks").unwrap(),
+        Version::parse("1.2.3").unwrap(),
+    );
+    let full = encode(&Stamp::from_parts(StampParts {
+        program: Some(program),
+        ..parts()
+    }))
+    .unwrap();
+    let both = 4 + "tasks".len() + 4 + "1.2.3".len();
+    let at = full.len() - both;
+    // the version field alone, the package empty
+    let mut only_version = full[..at].to_vec();
+    only_version.extend_from_slice(&0u32.to_be_bytes());
+    only_version.extend_from_slice(&full[at + 4 + "tasks".len()..]);
+    assert_eq!(decode(&only_version), Err(StampError::BadValue));
+    // the package alone, the version empty
+    let mut only_package = full[..full.len() - (4 + "1.2.3".len())].to_vec();
+    only_package.extend_from_slice(&0u32.to_be_bytes());
+    assert_eq!(decode(&only_package), Err(StampError::BadValue));
+    // a package id and a version the types refuse
+    for (package, version) in [("Has Space", "1.2.3"), ("tasks", "not a version")] {
+        let mut bytes = full[..at].to_vec();
+        for text in [package, version] {
+            bytes.extend_from_slice(&u32::try_from(text.len()).unwrap().to_be_bytes());
+            bytes.extend_from_slice(text.as_bytes());
+        }
+        assert_eq!(
+            decode(&bytes),
+            Err(StampError::BadValue),
+            "{package} {version}"
+        );
+    }
 }

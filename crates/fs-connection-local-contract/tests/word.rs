@@ -42,6 +42,7 @@ fn stamp(bound: Option<StampedWord>) -> Stamp {
         expiry: ticks(301_000),
         rights_epoch: 1,
         word: bound,
+        program: None,
         nonce: (1..=16).collect(),
         protected: Vec::new(),
     })

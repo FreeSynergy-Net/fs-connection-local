@@ -7,3 +7,4 @@ Open cards of this repo (one line each; a done card is deleted).
 3. The kit rows of the 8 words (the conformance part): one refusal row per refused old option (`narrowToAi`, `invokeBy`, `invokeIf`, `invokeWithBlob`).
 4. The problem value (`Problem`, with the coded refusal of a field) is not ported; the plain refusal of a typed text is `fs_core_value::ValueProblem`.
 5. Not ported because nobody here uses them: `CommandKey`, `ProviderName`, `ObjectName`, `Utc`, `Clock`, `PageCursor`, `Answer`, `ObjectId::new`; take one over from `fs-core-types` when a real user appears.
+- [ ] 29.12. The schema `stamp.capnp` does not carry the bound word and the program (the canonical bytes do): give `Stamp` the fields `word` (module and word), `programPackage` and `programVersion` when the schema is used by a reader (regenerate by the CI workflow only), with rows over the wire.
