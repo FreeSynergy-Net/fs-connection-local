@@ -15,7 +15,7 @@ use fs_connection_local::{
     in_process, serve,
 };
 use fs_connection_local_contract::ConnectionId;
-use fs_os_contract::Link;
+use fs_core_os::Link;
 
 /// What the checker lets through; only the checker can make one.
 struct Seen;

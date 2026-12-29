@@ -1,9 +1,4 @@
 # The neighbours that are not in the index yet, by the exact sha of the owner's pushed commit (patch-by-sha CI; removed when they are indexed).
 [patch.freesynergy]
-fs-core-value = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
-fs-core-time = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
-fs-core-command = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
-fs-core-code = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
-fs-core-registry = { git = "https://github.com/FreeSynergy-Net/fs-core-registry", rev = "d17fbc62628d60e324f668cc704035f4ab375ca7" }
-fs-os-contract = { git = "https://github.com/FreeSynergy-Net/fs-os", rev = "f700f720604aad6d8d66ed3232e8e363d1732f7f" }
-fs-os-unix-peer = { git = "https://github.com/FreeSynergy-Net/fs-os-unix", rev = "2c58d855d622f92c39a58391ba23b934432bcfaf" }
+fs-core-os = { git = "https://github.com/FreeSynergy-Net/fs-os-root", rev = "0625693613ad67fd8a416515570df125bea55cf9" }
+fs-os-unix-peer = { git = "https://github.com/FreeSynergy-Net/fs-os-unix", rev = "b036a0083c38b144ddb363a9d5f7e78fe716b47a" }

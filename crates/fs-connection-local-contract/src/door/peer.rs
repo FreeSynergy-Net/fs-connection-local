@@ -1,4 +1,4 @@
-//! `ConnectionId`: what a stamp is bound to (with the `PeerFacts` of `fs-os-contract`).
+//! `ConnectionId`: what a stamp is bound to (with the `PeerFacts` of `fs-core-os`).
 //!
 //! Pattern: Value Object - the connection id is 128 bits known to both ends of one connection. This crate only holds it; the connector
 //! makes and compares it.

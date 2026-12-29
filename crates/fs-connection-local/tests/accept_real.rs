@@ -37,6 +37,6 @@ fn a_node_without_a_peer_part_refuses_the_connection() {
     let (stream, _other) = UnixStream::pair().unwrap();
     let socket = fs_os_unix_peer::local_link(stream);
     let refused =
-        fs_connection_local::accept_with_node(&fs_os_contract::RootNode, &socket).unwrap_err();
+        fs_connection_local::accept_with_node(&fs_core_os::RootNode, &socket).unwrap_err();
     assert_eq!(refused, fs_connection_local::AcceptRefused::Unmeasurable);
 }

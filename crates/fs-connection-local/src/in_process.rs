@@ -9,7 +9,7 @@
 use std::io;
 use std::os::unix::net::UnixStream;
 
-use fs_os_contract::Link;
+use fs_core_os::Link;
 
 use crate::frame::FrameError;
 use crate::{AcceptRefused, Accepted, Audit, Checker, Handler, accept, serve};

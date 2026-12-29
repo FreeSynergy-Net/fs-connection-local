@@ -4,7 +4,7 @@
 //! canonical encoding belongs to the contract crate. `protected` holds the signature bytes and is opaque here.
 
 use crate::names::{HostName, ParticipantName};
-use fs_os_contract::PeerFacts;
+use fs_core_os::PeerFacts;
 
 use super::{StampProgram, StampedWord};
 use crate::{Acting, ConnectionId};

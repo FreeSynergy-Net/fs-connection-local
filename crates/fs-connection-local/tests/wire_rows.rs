@@ -10,8 +10,8 @@ use std::os::unix::net::UnixStream;
 use fs_connection_local::frame::{FrameError, MAX_FRAME, read_frame, write_frame};
 use fs_connection_local::{AcceptRefused, Hello, Message, accept_with_node};
 use fs_connection_local_contract::ConnectionId;
-use fs_os_contract::fake::link_pair;
-use fs_os_contract::{Refusal, RefusedReason};
+use fs_core_os::fake::link_pair;
+use fs_core_os::{Refusal, RefusedReason};
 use support::{fake, peer};
 
 #[test]

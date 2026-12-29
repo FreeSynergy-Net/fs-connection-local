@@ -5,9 +5,9 @@ use fs_connection_local_contract::names::{HostName, ParticipantName, SeatKind};
 use fs_connection_local_contract::{
     ACTING_WORDS, Acting, ActorId, ConnectionId, Stamp, StampParts,
 };
+use fs_core_os::PeerFacts;
 use fs_core_time::{BootId, Ticks};
 use fs_core_value::{CheckedName, PartyKind, PersonRef, Reference, ValueProblem};
-use fs_os_contract::PeerFacts;
 
 #[test]
 fn acting_has_four_words_and_refuses_the_rest() {

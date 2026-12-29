@@ -5,7 +5,7 @@
 use std::time::Duration;
 
 use crate::names::{HostName, ParticipantName};
-use fs_os_contract::PeerFacts;
+use fs_core_os::PeerFacts;
 
 use crate::{Acting, ConnectionId, Stamp, StampParts, StampProgram, StampedWord};
 use fs_core_time::{BootId, Ticks};

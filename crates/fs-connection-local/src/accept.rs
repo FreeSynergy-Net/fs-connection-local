@@ -1,9 +1,9 @@
 //! Accepting a connection: measure the peer ONCE, refuse another user, make the id of the connection.
 //!
-//! Pattern: Strategy over the node of this build (the peer part of `fs-os-contract`, the node of `fs-os-unix-peer`; a test run with the fake cfg can script it). Deviation: none.
+//! Pattern: Strategy over the node of this build (the peer part of `fs-core-os`, the node of `fs-os-unix-peer`; a test run with the fake cfg can script it). Deviation: none.
 
 use fs_connection_local_contract::ConnectionId;
-use fs_os_contract::{Link, OsNode};
+use fs_core_os::{Link, OsNode};
 
 use crate::{Accepted, ConnectionFacts};
 
