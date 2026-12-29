@@ -8,7 +8,7 @@ use fs_connection_local_contract::{
     NOTICE_TEXT,
 };
 
-fn round_trip<T: capnp::traits::Owned>(
+fn round_trip(
     message: &capnp::message::Builder<capnp::message::HeapAllocator>,
 ) -> capnp::message::Reader<capnp::serialize::OwnedSegments> {
     let bytes = capnp::serialize::write_message_to_words(message);
@@ -32,7 +32,7 @@ fn a_page_carries_notices_with_its_data_and_each_names_its_feature() {
         }
         notices.reborrow().get(1).set_kind("empty");
     }
-    let read = round_trip::<page::Owned>(&message);
+    let read = round_trip(&message);
     let page = read.get_root::<page::Reader<'_>>().unwrap();
     let notices = page.get_notices().unwrap();
     assert_eq!(notices.len(), 2);
@@ -59,7 +59,7 @@ fn a_page_carries_notices_with_its_data_and_each_names_its_feature() {
 fn an_ordinary_page_has_no_notice_and_the_old_notice_stays_the_one_empty_on_purpose() {
     let mut message = capnp::message::Builder::new_default();
     message.init_root::<page::Builder<'_>>();
-    let read = round_trip::<page::Owned>(&message);
+    let read = round_trip(&message);
     let page = read.get_root::<page::Reader<'_>>().unwrap();
     assert_eq!(page.get_notices().unwrap().len(), 0);
     assert!(!page.has_notice());
@@ -80,7 +80,7 @@ fn a_word_that_is_not_built_answers_a_problem_with_the_feature_in_its_extensions
         extensions.reborrow().get(1).set_key(FEATURE_NAME_KEY);
         extensions.reborrow().get(1).set_value("files.content.get");
     }
-    let read = round_trip::<problem::Owned>(&message);
+    let read = round_trip(&message);
     let problem = read.get_root::<problem::Reader<'_>>().unwrap();
     assert_eq!(problem.get_type().unwrap().to_str().unwrap(), NOT_BUILT);
     let extensions = problem.get_extensions().unwrap();
