@@ -31,7 +31,8 @@ struct RecordView {
 struct FeatureKey { kind @0 :Text; name @1 :Text; }
 
 # Why a page is empty or partial although nothing failed: a problem kind word and the name of a shared text. `feature` names what is not
-# built when the kind is `not-built`; unset for every other kind.
+# built when the kind is `not-built`, or what is released but not installed here when the kind is `not-installed` (the installer is offered
+# for it); unset for every other kind.
 struct Notice { kind @0 :Text; text @1 :Text; feature @2 :FeatureKey; }
 
 struct Page {

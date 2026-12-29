@@ -2,7 +2,7 @@
 //! problem of the type `not-built` with the feature in its extensions; the words of the notice are checked.
 
 use fs_connection_local_contract::common_capnp::problem;
-use fs_connection_local_contract::records_capnp::page;
+use fs_connection_local_contract::records_capnp::{notice, page};
 use fs_connection_local_contract::{
     FEATURE_KIND_KEY, FEATURE_NAME_KEY, FEATURE_NAME_MAX, FeatureKey, FeatureKind, NOT_BUILT,
     NOTICE_TEXT,
@@ -121,4 +121,29 @@ fn the_words_of_the_notice_are_closed_and_the_name_is_plain() {
         assert!(FeatureKey::new(FeatureKind::Word, bad).is_none(), "{bad:?}");
     }
     assert!(FeatureKey::from_wire("nonsense", "x").is_none());
+}
+
+#[test]
+fn a_not_installed_notice_carries_the_same_feature_key() {
+    let mut message = capnp::message::Builder::new_default();
+    {
+        let mut notice = message.init_root::<notice::Builder<'_>>();
+        notice.set_kind("not-installed");
+        let mut feature = notice.init_feature();
+        feature.set_kind(FeatureKind::Kind.as_str());
+        feature.set_name("task");
+    }
+    let read = round_trip(&message);
+    let notice = read.get_root::<notice::Reader<'_>>().unwrap();
+    assert_eq!(
+        notice.get_kind().unwrap().to_str().unwrap(),
+        "not-installed"
+    );
+    let feature = notice.get_feature().unwrap();
+    let key = FeatureKey::from_wire(
+        feature.get_kind().unwrap().to_str().unwrap(),
+        feature.get_name().unwrap().to_str().unwrap(),
+    )
+    .unwrap();
+    assert_eq!((key.kind(), key.name()), (FeatureKind::Kind, "task"));
 }
