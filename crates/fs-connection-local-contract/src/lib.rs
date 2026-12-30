@@ -10,6 +10,8 @@
 //! * [`names`] - the names only the contract needs (the generic values and names are in `fs-core-value`); [`Stamp`], [`Acting`],
 //!   the value shapes of the door stamp (plain unchecked data; the boot-time facts `BootId`, `Ticks`, `TicksSource` are in `fs-core-time`)
 //! * [`instance_capnp`] - the single-instance socket of a program window
+//! * [`attach_capnp`] - a frontend attaches to a running program host (`Host`, `Attachment`, `Hello`, `Described`): descriptions and
+//!   records only, no scene, no pixels and no write path
 //! * [`common_capnp`] - ids, times, cursors, problems, byte capabilities, conditions
 //!
 //! The wire carries names as text. Checked name types are the caller's job; a later head adds typed accessors.
@@ -31,6 +33,7 @@ mod door;
 mod hello;
 mod level;
 pub mod names;
+mod not_built;
 mod refused;
 mod window_state;
 mod wire;
@@ -41,6 +44,10 @@ pub use door::{
 };
 pub use hello::{HelloAnswerError, hello_answer, read_hello_answer};
 pub use level::LEVEL;
+pub use not_built::{
+    FEATURE_KIND_KEY, FEATURE_NAME_KEY, FEATURE_NAME_MAX, FeatureKey, FeatureKind, NOT_BUILT,
+    NOTICE_TEXT,
+};
 pub use refused::{REFUSED_OLD_OPTIONS, RefusedOption};
 pub use window_state::WindowState;
 pub use wire::{
@@ -72,3 +79,6 @@ pub mod stamp_capnp;
 #[rustfmt::skip]
 #[allow(clippy::all, clippy::pedantic, unused_parens, dead_code, missing_docs)]
 pub mod instance_capnp;
+#[rustfmt::skip]
+#[allow(clippy::all, clippy::pedantic, unused_parens, dead_code, missing_docs)]
+pub mod attach_capnp;
