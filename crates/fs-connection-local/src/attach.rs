@@ -162,7 +162,15 @@ impl<V: Initiator> Handler<V> for AttachHandler {
         };
         let mut state = self.state.lock().unwrap_or_else(PoisonError::into_inner);
         let reply = match word {
-            AttachWord::Attach => self.attach(&mut state, args),
+            AttachWord::Attach => {
+                let reply = self.attach(&mut state, args);
+                // ONE attempt per connection: a refused attach ends the attachment of this connection for good, so a frontend cannot try
+                // engine, theme and level words one after the other to read the lists of the host
+                if reply.is_err() && *state == State::Free {
+                    *state = State::Ended;
+                }
+                reply
+            }
             AttachWord::Detach => {
                 if *state == State::Attached {
                     *state = State::Ended;

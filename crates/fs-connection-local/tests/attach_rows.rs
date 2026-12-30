@@ -149,24 +149,19 @@ fn a_second_attach_on_one_connection_is_refused() {
 #[test]
 fn an_unknown_engine_theme_or_level_and_a_bad_hello_are_refused_with_no_fallback() {
     let (host, ceiling) = (Arc::new(Host::default()), Arc::new(Ceiling::new(2)));
-    let handler = handler(&host, &ceiling);
-    refused(
-        &handler.handle(&PERSON, &hello("bevy", "light", 3)),
-        AttachRefusal::UnknownEngine,
-    );
-    refused(
-        &handler.handle(&PERSON, &hello("blinc", "dark", 3)),
-        AttachRefusal::UnknownTheme,
-    );
-    refused(
-        &handler.handle(&PERSON, &hello("blinc", "light", 9)),
-        AttachRefusal::UnknownLevel,
-    );
-    refused(
-        &handler.handle(&PERSON, &encode_attach_call(AttachWord::Attach, b"junk")),
+    // one attempt per connection: every refusal here is the first word of its own connection
+    let first = |call: &[u8], why: AttachRefusal| {
+        let handler = handler(&host, &ceiling);
+        refused(&handler.handle(&PERSON, call), why);
+        assert!(!handler.attached());
+    };
+    first(&hello("bevy", "light", 3), AttachRefusal::UnknownEngine);
+    first(&hello("blinc", "dark", 3), AttachRefusal::UnknownTheme);
+    first(&hello("blinc", "light", 9), AttachRefusal::UnknownLevel);
+    first(
+        &encode_attach_call(AttachWord::Attach, b"junk"),
         AttachRefusal::BadHello,
     );
-    assert!(!handler.attached());
     assert_eq!(ceiling.held(), 0);
 }
 
@@ -203,12 +198,18 @@ fn the_ceiling_counts_and_the_end_of_a_connection_frees_its_place() {
     );
     drop(a);
     assert_eq!(ceiling.held(), 1);
+    // the refused connection stays ended; a NEW connection takes the free place
+    refused(
+        &c.handle(&PERSON, &hello("blinc", "light", 3)),
+        AttachRefusal::AlreadyAttached,
+    );
+    let d = handler(&host, &ceiling);
     assert_eq!(
-        c.handle(&PERSON, &hello("blinc", "light", 3)),
+        d.handle(&PERSON, &hello("blinc", "light", 3)),
         Answer::Body(empty_ok_answer())
     );
     assert_eq!(ceiling.held(), 2);
-    drop((b, c));
+    drop((b, c, d));
     assert_eq!(ceiling.held(), 0);
 }
 
@@ -232,5 +233,26 @@ fn a_peer_that_is_no_frontend_is_refused_at_accept_before_any_hello() {
     assert_eq!(
         accept_frontend_with_node(&fake(Ok(peer()), false), &mine, &Peers(true)).unwrap_err(),
         AcceptRefused::OtherUser
+    );
+}
+
+#[test]
+fn a_refused_attach_ends_the_connection_for_attaching_no_second_try() {
+    let (host, ceiling) = (Arc::new(Host::default()), Arc::new(Ceiling::new(2)));
+    let handler = handler(&host, &ceiling);
+    refused(
+        &handler.handle(&PERSON, &hello("bevy", "light", 3)),
+        AttachRefusal::UnknownEngine,
+    );
+    // even a hello that would hold is refused now: the lists of the host cannot be probed word by word
+    refused(
+        &handler.handle(&PERSON, &hello("blinc", "light", 3)),
+        AttachRefusal::AlreadyAttached,
+    );
+    assert!(!handler.attached());
+    assert_eq!(ceiling.held(), 0);
+    refused(
+        &handler.handle(&PERSON, &call(AttachWord::Page)),
+        AttachRefusal::NotAttached,
     );
 }
