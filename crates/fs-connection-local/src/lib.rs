@@ -20,6 +20,7 @@
 #![warn(clippy::pedantic)]
 
 mod accept;
+mod attach;
 mod check;
 mod client;
 pub mod frame;
@@ -29,9 +30,10 @@ mod in_process;
 mod message;
 mod serve;
 
+pub use accept::{AcceptRefused, accept, accept_frontend};
 #[cfg(fs_os_fake)]
-pub use accept::accept_with_node;
-pub use accept::{AcceptRefused, accept};
+pub use accept::{accept_frontend_with_node, accept_with_node};
+pub use attach::{AttachHandler, AttachHost, Ceiling, FrontendPeers, Initiator};
 pub use check::{Accepted, Checker, ConnectionFacts, Signed};
 pub use client::{CallError, Client};
 pub use hello::Hello;

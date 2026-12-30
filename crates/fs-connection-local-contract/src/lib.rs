@@ -12,6 +12,8 @@
 //! * [`instance_capnp`] - the single-instance socket of a program window
 //! * [`attach_capnp`] - a frontend attaches to a running program host (`Host`, `Attachment`, `Hello`, `Described`): descriptions and
 //!   records only, no scene, no pixels and no write path
+//! * [`AttachWord`], [`AttachRefusal`], [`encode_attach_call`], [`split_attach_call`], [`read_attach_hello`] - the seven words of the attach contract, the stable
+//!   refusal codes and the call framing (the same bytes as the module words)
 //! * [`common_capnp`] - ids, times, cursors, problems, byte capabilities, conditions
 //!
 //! The wire carries names as text. Checked name types are the caller's job; a later head adds typed accessors.
@@ -28,6 +30,7 @@
 #![deny(missing_docs)]
 #![warn(clippy::pedantic)]
 
+mod attach_wire;
 pub mod canonical;
 mod door;
 mod hello;
@@ -39,6 +42,10 @@ mod window_state;
 mod wire;
 mod words;
 
+pub use attach_wire::{
+    AttachHello, AttachRefusal, AttachWord, HELLO_WORD_MAX, attach_hello_args, empty_ok_answer,
+    encode_attach_call, read_attach_hello, split_attach_call,
+};
 pub use door::{
     ACTING_WORDS, Acting, ActorId, ConnectionId, Stamp, StampParts, StampProgram, StampedWord,
 };

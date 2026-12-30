@@ -17,6 +17,8 @@ pub enum AcceptRefused {
     OtherUser,
     /// The system gave no random bytes for the id.
     NoRandom,
+    /// The peer is not the program of an installed frontend package (only [`accept_frontend`]).
+    NotAFrontend,
 }
 
 /// Accepts a connection: measures the peer through the PEER PART of the node of this build (read once, from the stream's OWN end,
@@ -29,6 +31,45 @@ pub enum AcceptRefused {
 /// [`AcceptRefused`].
 pub fn accept(link: &Link) -> Result<Accepted, AcceptRefused> {
     accept_on(fs_os_unix_peer::this_node(), link)
+}
+
+/// Accepts a connection of a FRONTEND: everything [`accept`] checks, and then the host's own list ([`FrontendPeers`]) must name the peer's
+/// program as the program of an installed frontend package. The check is made before anything is written to the peer: the hello of the
+/// connection is not sent to a peer that is no frontend, and its reason goes only to the host's audit.
+///
+/// # Errors
+/// [`AcceptRefused`], [`AcceptRefused::NotAFrontend`] for a peer that is no frontend.
+pub fn accept_frontend(
+    link: &Link,
+    peers: &dyn crate::FrontendPeers,
+) -> Result<Accepted, AcceptRefused> {
+    accept_frontend_on(fs_os_unix_peer::this_node(), link, peers)
+}
+
+/// The same on a scripted node, for the rows of a test run with the fake cfg.
+///
+/// # Errors
+/// [`AcceptRefused`].
+#[cfg(fs_os_fake)]
+pub fn accept_frontend_with_node(
+    node: &dyn OsNode,
+    link: &Link,
+    peers: &dyn crate::FrontendPeers,
+) -> Result<Accepted, AcceptRefused> {
+    accept_frontend_on(node, link, peers)
+}
+
+fn accept_frontend_on(
+    node: &dyn OsNode,
+    link: &Link,
+    peers: &dyn crate::FrontendPeers,
+) -> Result<Accepted, AcceptRefused> {
+    let accepted = accept_on(node, link)?;
+    if peers.is_frontend(&accepted.facts().peer) {
+        Ok(accepted)
+    } else {
+        Err(AcceptRefused::NotAFrontend)
+    }
 }
 
 /// The same on a scripted node, for the rows of a test run with the fake cfg (`RUSTFLAGS="--cfg fs_os_fake"`); it does not exist in
