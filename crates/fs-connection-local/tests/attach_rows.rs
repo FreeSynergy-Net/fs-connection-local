@@ -45,6 +45,9 @@ impl AttachHost for Host {
     fn serves_level(&self, level: u32) -> bool {
         level == 3
     }
+    fn knows_table(&self, digest: &[u8; 32]) -> bool {
+        digest == &[1; 32]
+    }
     fn answer(&self, word: AttachWord, _args: &[u8]) -> Result<Vec<u8>, &'static str> {
         self.asked.fetch_add(1, Ordering::SeqCst);
         self.words.lock().unwrap().push(word);
@@ -158,6 +161,17 @@ fn an_unknown_engine_theme_or_level_and_a_bad_hello_are_refused_with_no_fallback
     first(&hello("bevy", "light", 3), AttachRefusal::UnknownEngine);
     first(&hello("blinc", "dark", 3), AttachRefusal::UnknownTheme);
     first(&hello("blinc", "light", 9), AttachRefusal::UnknownLevel);
+    // a digest of another table: the host compares it and refuses (the hello of the rows carries [1; 32])
+    let other_table = encode_attach_call(
+        AttachWord::Attach,
+        &attach_hello_args(&AttachHello {
+            engine: "blinc".into(),
+            theme: "light".into(),
+            primitive_set_level: 3,
+            table_digest: [2; 32],
+        }),
+    );
+    first(&other_table, AttachRefusal::UnknownTable);
     first(
         &encode_attach_call(AttachWord::Attach, b"junk"),
         AttachRefusal::BadHello,

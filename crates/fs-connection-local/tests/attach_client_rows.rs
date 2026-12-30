@@ -32,6 +32,9 @@ impl AttachHost for Described {
     fn serves_level(&self, level: u32) -> bool {
         level == 3
     }
+    fn knows_table(&self, digest: &[u8; 32]) -> bool {
+        digest == &[1; 32]
+    }
     fn answer(&self, word: AttachWord, _args: &[u8]) -> Result<Vec<u8>, &'static str> {
         let mut message = capnp::message::Builder::new_default();
         match word {

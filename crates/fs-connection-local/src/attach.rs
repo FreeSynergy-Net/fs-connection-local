@@ -46,6 +46,9 @@ pub trait AttachHost: Send + Sync {
     fn knows_theme(&self, theme: &str) -> bool;
     /// The host serves this primitive set level.
     fn serves_level(&self, level: u32) -> bool;
+    /// The SHA-256 of the capability table of the frontend's renderer is one the host knows (it compares the digest with its own table of
+    /// the level, never trusts it).
+    fn knows_table(&self, digest: &[u8; 32]) -> bool;
     /// The results message of `description`, `viewSession`, `page`, `changes` or `watch`, for the params message `args`. A decline is a
     /// stable code of the host (for its audit); the frontend gets the one refusal.
     ///
@@ -134,6 +137,9 @@ impl AttachHandler {
         }
         if !self.host.serves_level(hello.primitive_set_level) {
             return Err(AttachRefusal::UnknownLevel);
+        }
+        if !self.host.knows_table(&hello.table_digest) {
+            return Err(AttachRefusal::UnknownTable);
         }
         if !self.ceiling.take() {
             return Err(AttachRefusal::OverCeiling);

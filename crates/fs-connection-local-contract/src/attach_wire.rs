@@ -83,6 +83,8 @@ pub enum AttachRefusal {
     UnknownTheme,
     /// The primitive set level of the hello is a level the host does not serve.
     UnknownLevel,
+    /// The digest of the capability table of the frontend's renderer is none the host knows: the host compares it, never trusts it.
+    UnknownTable,
     /// The hello is not the layout of a hello.
     BadHello,
     /// This connection has an attachment already.
@@ -97,12 +99,13 @@ pub enum AttachRefusal {
 
 impl AttachRefusal {
     /// Every code, for the rows that every code is stable and distinct.
-    pub const ALL: [AttachRefusal; 10] = [
+    pub const ALL: [AttachRefusal; 11] = [
         AttachRefusal::NotAFrontend,
         AttachRefusal::NotAPerson,
         AttachRefusal::UnknownEngine,
         AttachRefusal::UnknownTheme,
         AttachRefusal::UnknownLevel,
+        AttachRefusal::UnknownTable,
         AttachRefusal::BadHello,
         AttachRefusal::AlreadyAttached,
         AttachRefusal::NotAttached,
@@ -119,6 +122,7 @@ impl AttachRefusal {
             AttachRefusal::UnknownEngine => "attach-unknown-engine",
             AttachRefusal::UnknownTheme => "attach-unknown-theme",
             AttachRefusal::UnknownLevel => "attach-unknown-level",
+            AttachRefusal::UnknownTable => "attach-unknown-table",
             AttachRefusal::BadHello => "attach-bad-hello",
             AttachRefusal::AlreadyAttached => "attach-already-attached",
             AttachRefusal::NotAttached => "attach-not-attached",
