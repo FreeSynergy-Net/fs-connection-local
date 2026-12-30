@@ -43,8 +43,9 @@ mod wire;
 mod words;
 
 pub use attach_wire::{
-    AttachHello, AttachRefusal, AttachWord, HELLO_WORD_MAX, attach_hello_args, empty_ok_answer,
-    encode_attach_call, read_attach_hello, split_attach_call,
+    AttachHello, AttachRefusal, AttachWord, DESCRIBED_TEXT_MAX, HELLO_WORD_MAX, MAX_DOCUMENT_BYTES,
+    attach_hello_args, described_results, empty_ok_answer, encode_attach_call, read_attach_hello,
+    split_attach_call,
 };
 pub use door::{
     ACTING_WORDS, Acting, ActorId, ConnectionId, Stamp, StampParts, StampProgram, StampedWord,

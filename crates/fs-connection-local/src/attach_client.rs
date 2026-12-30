@@ -8,8 +8,8 @@
 use std::io::{Read, Write};
 
 use fs_connection_local_contract::{
-    Answer as WireAnswer, AttachHello, AttachWord, ConnectionId, attach_hello_args,
-    encode_attach_call, split_answer,
+    Answer as WireAnswer, AttachHello, AttachWord, ConnectionId, MAX_DOCUMENT_BYTES,
+    attach_hello_args, encode_attach_call, split_answer,
 };
 
 use crate::{CallError, Client, Signed};
@@ -45,9 +45,8 @@ pub struct Description {
     pub program: String,
     /// The version the host runs.
     pub version: String,
-    /// The host says it has a document (forms and texts). The schema's `document` is a byte CAPABILITY, which this byte wire cannot carry:
-    /// the bytes themselves need a data field in the schema (card AT-3), so only the fact is read here.
-    pub has_document: bool,
+    /// The bytes of the description (forms and texts), at most `MAX_DOCUMENT_BYTES`; empty when the host has none.
+    pub document: Vec<u8>,
 }
 
 /// A connection of a frontend to a program host.
@@ -108,10 +107,17 @@ impl<S: Read + Write, T: Stamper> AttachClient<S, T> {
                 .map(str::to_owned)
                 .ok_or(AttachError::BadAnswer)
         };
+        let bytes = read
+            .get_document_bytes()
+            .map_err(|_| AttachError::BadAnswer)?;
+        if bytes.len() > MAX_DOCUMENT_BYTES {
+            return Err(AttachError::BadAnswer);
+        }
+        let bytes = bytes.to_vec();
         Ok(Description {
             program: text(read.get_program())?,
             version: text(read.get_version())?,
-            has_document: read.has_document(),
+            document: bytes,
         })
     }
 

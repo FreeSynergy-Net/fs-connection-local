@@ -11,7 +11,7 @@ use fs_connection_local::{
     AttachClient, AttachError, AttachHandler, AttachHost, Ceiling, Description, Initiator, Signed,
     Stamper, accept_with_node, serve,
 };
-use fs_connection_local_contract::{AttachHello, AttachWord, ConnectionId};
+use fs_connection_local_contract::{AttachHello, AttachWord, ConnectionId, described_results};
 use support::{Record, Rule, Seen, fake, peer, stamp_for};
 
 impl Initiator for Seen {
@@ -36,10 +36,7 @@ impl AttachHost for Described {
         let mut message = capnp::message::Builder::new_default();
         match word {
             AttachWord::Description => {
-                let mut root = message
-                    .init_root::<fs_connection_local_contract::attach_capnp::described::Builder<'_>>();
-                root.set_program("people");
-                root.set_version("0.0.20");
+                return Ok(described_results("people", "0.0.20", b"forms and texts").unwrap());
             }
             AttachWord::Watch => return Err("watch-over-limit"),
             _ => message
@@ -102,7 +99,7 @@ fn a_frontend_attaches_reads_the_description_and_detaches() {
         Description {
             program: "people".into(),
             version: "0.0.20".into(),
-            has_document: false
+            document: b"forms and texts".to_vec()
         }
     );
     assert_ne!(client.view_session().unwrap(), Vec::<u8>::new());

@@ -24,7 +24,8 @@ struct Hello {
 struct Described {
   program  @0 :Text;                 # the program name
   version  @1 :Text;                 # the version the host runs
-  document @2 :Common.Blob;          # the bytes of the description (forms and texts), by name and version
+  document @2 :Common.Blob;          # a byte CAPABILITY: the local wire cannot carry one, so it is never set there (kept: append-only)
+  documentBytes @3 :Data;            # the bytes of the description (forms and texts), by name and version; at most `MAX_DOCUMENT_BYTES`
 }
 
 interface Attachment {

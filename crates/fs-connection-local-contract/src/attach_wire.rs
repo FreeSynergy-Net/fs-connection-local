@@ -238,3 +238,30 @@ pub fn empty_ok_answer() -> Vec<u8> {
         &capnp::serialize::write_message_to_words(&root),
     ))
 }
+
+/// The most bytes of a program description (forms and texts) one `Described` carries: it must fit the answer frame of the connector (1 MiB)
+/// with room for the names; a larger description is refused by the writer and by the reader, never cut.
+pub const MAX_DOCUMENT_BYTES: usize = 768 * 1024;
+
+/// The longest program name or version in a `Described`, in bytes.
+pub const DESCRIBED_TEXT_MAX: usize = 128;
+
+/// The encoded results message of `description`: the program, the version the host runs and the description bytes.
+///
+/// `None` for a description over [`MAX_DOCUMENT_BYTES`] or a name or version that is empty or
+/// over [`DESCRIBED_TEXT_MAX`].
+#[must_use]
+pub fn described_results(program: &str, version: &str, document: &[u8]) -> Option<Vec<u8>> {
+    let fits = |text: &str| (1..=DESCRIBED_TEXT_MAX).contains(&text.len());
+    if !fits(program) || !fits(version) || document.len() > MAX_DOCUMENT_BYTES {
+        return None;
+    }
+    let mut message = capnp::message::Builder::new_default();
+    {
+        let mut root = message.init_root::<crate::attach_capnp::described::Builder<'_>>();
+        root.set_program(program);
+        root.set_version(version);
+        root.set_document_bytes(document);
+    }
+    Some(capnp::serialize::write_message_to_words(&message))
+}

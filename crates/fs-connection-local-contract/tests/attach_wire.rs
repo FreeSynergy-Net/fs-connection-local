@@ -104,3 +104,15 @@ fn a_hello_inside_a_call_body_is_read_though_it_sits_two_bytes_in() {
     let (_, args) = split_attach_call(&body).expect("a call");
     assert_eq!(read_attach_hello(args), Ok(good));
 }
+
+#[test]
+fn a_description_carries_its_bytes_and_a_too_large_one_is_refused_not_cut() {
+    use fs_connection_local_contract::{DESCRIBED_TEXT_MAX, MAX_DOCUMENT_BYTES, described_results};
+    assert!(described_results("people", "0.0.20", b"forms").is_some());
+    assert!(described_results("people", "0.0.20", &vec![0; MAX_DOCUMENT_BYTES]).is_some());
+    assert!(described_results("people", "0.0.20", &vec![0; MAX_DOCUMENT_BYTES + 1]).is_none());
+    assert!(described_results("", "0.0.20", b"").is_none());
+    assert!(described_results("people", &"v".repeat(DESCRIBED_TEXT_MAX + 1), b"").is_none());
+    let one_frame = 1 << 20;
+    assert!(MAX_DOCUMENT_BYTES + 2 * DESCRIBED_TEXT_MAX + 4096 < one_frame);
+}
