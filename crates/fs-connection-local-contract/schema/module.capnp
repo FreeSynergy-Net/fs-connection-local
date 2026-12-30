@@ -44,7 +44,7 @@ interface Module {
   invoke @3 (command :Text, record :Text, args :List(Records.Value), options :InvokeOptions) -> (answer :InvokeAnswer);
   # A write command: contract key, record, arguments by field name, options.
 
-  changes @4 (scope :Text, cursor :Common.Cursor, run :Text, limit :UInt32) -> (items :List(Change.ChangeRef), next :Common.Cursor);
+  changes @4 (scope :Text, cursor :Common.Cursor, run :Text, limit :UInt32) -> (page :Change.ChangesPage);
   # The changes of the own program, newest first; `run` set = only those of this run.
 
   watch @5 (form :Text, scope :Text, sink :Change.ChangeSink) -> (subscription :Common.Subscription);

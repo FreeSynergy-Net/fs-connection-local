@@ -42,6 +42,7 @@ record; the stamp is still checked). `WORDS` holds the data of each word as `Wor
 2. AI narrowing and acting for someone are not options: they are read from the door stamp (`Stamp.acting` with its four values person, ai, machine, run, and `Stamp.delegated`). No field carries them, so a caller cannot send them.
 3. `RecordPage` is `Page` with the next cursor inside and one `count` union (unknown, exact, estimated) in place of the two bool pairs; `ChangeRef.kind` is an enum.
 4. Answers of `invoke` and `revert` are one `InvokeAnswer`.
+5. The answer of `changes` is one `ChangesPage` (the items and the next cursor), the same shape as `RecordPage` for `page`.
 
 ## Refused old options
 

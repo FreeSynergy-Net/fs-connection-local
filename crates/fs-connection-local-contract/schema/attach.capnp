@@ -39,7 +39,7 @@ interface Attachment {
        -> (page :Records.Page, type :Text);
   # Same as `Module.page`, read only, under the sight of the person this attachment is bound to.
 
-  changes @3 (scope :Text, cursor :Common.Cursor, run :Text, limit :UInt32) -> (items :List(Change.ChangeRef), next :Common.Cursor);
+  changes @3 (scope :Text, cursor :Common.Cursor, run :Text, limit :UInt32) -> (page :Change.ChangesPage);
   # Same as `Module.changes`. A frontend that fell behind (the host dropped queued changes) reads again from its cursor.
 
   watch @4 (form :Text, scope :Text, sink :Change.ChangeSink) -> (subscription :Common.Subscription);
