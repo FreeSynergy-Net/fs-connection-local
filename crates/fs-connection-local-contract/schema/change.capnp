@@ -25,6 +25,9 @@ struct ChangeRef {
   undoes   @7 :Common.Uuid;                         # at kind = undo: the change taken back; else 0
 }
 
+# One page of the changes of the own program, newest first: the items and the cursor of the next page (empty = last page).
+struct ChangesPage { items @0 :List(ChangeRef); next @1 :Common.Cursor; }
+
 struct FieldClash { path @0 :Text; current @1 :Text; mine @2 :Text; }
 struct Conflict   { by @0 :ChangeRef; fields @1 :List(FieldClash); }
 
