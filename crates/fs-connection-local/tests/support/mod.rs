@@ -30,6 +30,7 @@ pub fn peer() -> PeerFacts {
 }
 
 /// What a call of THIS connection must carry as stamp bytes in the made-up rule: the connection id and the pid of the peer.
+#[allow(clippy::needless_pass_by_value)] // every row writes `stamp_for(id, peer())`: the value is made at the call
 pub fn stamp_for(connection: ConnectionId, peer: PeerFacts) -> Signed {
     let mut bytes = connection.as_bytes().to_vec();
     bytes.extend_from_slice(&peer.pid.to_be_bytes());

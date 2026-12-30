@@ -21,6 +21,7 @@
 
 mod accept;
 mod attach;
+mod attach_client;
 mod check;
 mod client;
 pub mod frame;
@@ -34,6 +35,7 @@ pub use accept::{AcceptRefused, accept, accept_frontend};
 #[cfg(fs_os_fake)]
 pub use accept::{accept_frontend_with_node, accept_with_node};
 pub use attach::{AttachHandler, AttachHost, Ceiling, FrontendPeers, Initiator};
+pub use attach_client::{AttachClient, AttachError, Description, Stamper};
 pub use check::{Accepted, Checker, ConnectionFacts, Signed};
 pub use client::{CallError, Client};
 pub use hello::Hello;

@@ -11,7 +11,7 @@ use std::sync::{Arc, Mutex};
 
 use fs_connection_local::{
     AcceptRefused, Answer, AttachHandler, AttachHost, Ceiling, FrontendPeers, Handler, Initiator,
-    REFUSED_REPLY, accept_frontend_with_node,
+    accept_frontend_with_node,
 };
 use fs_connection_local_contract::{
     AttachHello, AttachRefusal, AttachWord, attach_hello_args, empty_ok_answer, encode_attach_call,
@@ -75,8 +75,8 @@ fn handler(host: &Arc<Host>, ceiling: &Arc<Ceiling>) -> AttachHandler {
     AttachHandler::new(host.clone(), ceiling.clone())
 }
 
-fn refused(answer: Answer, why: AttachRefusal) {
-    assert_eq!(answer, Answer::Refused(why.code()));
+fn refused(answer: &Answer, why: AttachRefusal) {
+    assert_eq!(*answer, Answer::Refused(why.code()));
 }
 
 #[test]
@@ -92,7 +92,7 @@ fn no_word_works_before_attach_and_the_host_is_not_asked() {
         AttachWord::Detach,
     ] {
         refused(
-            handler.handle(&PERSON, &call(word)),
+            &handler.handle(&PERSON, &call(word)),
             AttachRefusal::NotAttached,
         );
     }
@@ -125,11 +125,11 @@ fn an_attach_then_the_words_then_detach_then_nothing() {
     assert!(!handler.attached());
     assert_eq!(ceiling.held(), 0);
     refused(
-        handler.handle(&PERSON, &call(AttachWord::Page)),
+        &handler.handle(&PERSON, &call(AttachWord::Page)),
         AttachRefusal::NotAttached,
     );
     refused(
-        handler.handle(&PERSON, &hello("blinc", "light", 3)),
+        &handler.handle(&PERSON, &hello("blinc", "light", 3)),
         AttachRefusal::AlreadyAttached,
     );
 }
@@ -140,7 +140,7 @@ fn a_second_attach_on_one_connection_is_refused() {
     let handler = handler(&host, &ceiling);
     handler.handle(&PERSON, &hello("blinc", "light", 3));
     refused(
-        handler.handle(&PERSON, &hello("blinc", "light", 3)),
+        &handler.handle(&PERSON, &hello("blinc", "light", 3)),
         AttachRefusal::AlreadyAttached,
     );
     assert_eq!(ceiling.held(), 1);
@@ -151,19 +151,19 @@ fn an_unknown_engine_theme_or_level_and_a_bad_hello_are_refused_with_no_fallback
     let (host, ceiling) = (Arc::new(Host::default()), Arc::new(Ceiling::new(2)));
     let handler = handler(&host, &ceiling);
     refused(
-        handler.handle(&PERSON, &hello("bevy", "light", 3)),
+        &handler.handle(&PERSON, &hello("bevy", "light", 3)),
         AttachRefusal::UnknownEngine,
     );
     refused(
-        handler.handle(&PERSON, &hello("blinc", "dark", 3)),
+        &handler.handle(&PERSON, &hello("blinc", "dark", 3)),
         AttachRefusal::UnknownTheme,
     );
     refused(
-        handler.handle(&PERSON, &hello("blinc", "light", 9)),
+        &handler.handle(&PERSON, &hello("blinc", "light", 9)),
         AttachRefusal::UnknownLevel,
     );
     refused(
-        handler.handle(&PERSON, &encode_attach_call(AttachWord::Attach, b"junk")),
+        &handler.handle(&PERSON, &encode_attach_call(AttachWord::Attach, b"junk")),
         AttachRefusal::BadHello,
     );
     assert!(!handler.attached());
@@ -175,14 +175,14 @@ fn only_a_person_attaches_and_a_body_that_is_no_word_is_refused() {
     let (host, ceiling) = (Arc::new(Host::default()), Arc::new(Ceiling::new(2)));
     let handler = handler(&host, &ceiling);
     refused(
-        handler.handle(&Who(false), &hello("blinc", "light", 3)),
+        &handler.handle(&Who(false), &hello("blinc", "light", 3)),
         AttachRefusal::NotAPerson,
     );
     refused(
-        handler.handle(&PERSON, &[0, 99, 1]),
+        &handler.handle(&PERSON, &[0, 99, 1]),
         AttachRefusal::UnknownWord,
     );
-    refused(handler.handle(&PERSON, &[]), AttachRefusal::UnknownWord);
+    refused(&handler.handle(&PERSON, &[]), AttachRefusal::UnknownWord);
     assert_eq!(ceiling.held(), 0);
 }
 
@@ -198,7 +198,7 @@ fn the_ceiling_counts_and_the_end_of_a_connection_frees_its_place() {
     b.handle(&PERSON, &hello("blinc", "light", 3));
     assert_eq!(ceiling.held(), 2);
     refused(
-        c.handle(&PERSON, &hello("blinc", "light", 3)),
+        &c.handle(&PERSON, &hello("blinc", "light", 3)),
         AttachRefusal::OverCeiling,
     );
     drop(a);
@@ -233,5 +233,4 @@ fn a_peer_that_is_no_frontend_is_refused_at_accept_before_any_hello() {
         accept_frontend_with_node(&fake(Ok(peer()), false), &mine, &Peers(true)).unwrap_err(),
         AcceptRefused::OtherUser
     );
-    assert!(!REFUSED_REPLY.is_empty());
 }
