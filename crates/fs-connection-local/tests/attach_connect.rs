@@ -46,7 +46,7 @@ fn nothing_at_the_name_is_gone() {
 
 #[test]
 fn an_entry_replaced_by_a_link_to_a_live_socket_is_refused_and_never_reached() {
-    // kills: a connect that follows a link at the name (the swap of A1 row 15112)
+    // kills: a connect that follows a link at the name (the link swap)
     let dir = bench();
     let folder = fs_os_unix_peer::this_node()
         .private_folder()
