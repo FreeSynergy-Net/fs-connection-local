@@ -22,6 +22,8 @@
 mod accept;
 mod attach;
 mod attach_client;
+#[cfg(unix)]
+mod attach_connect;
 mod check;
 mod client;
 pub mod frame;
@@ -36,6 +38,8 @@ pub use accept::{AcceptRefused, accept, accept_frontend};
 pub use accept::{accept_frontend_with_node, accept_with_node};
 pub use attach::{AttachHandler, AttachHost, Ceiling, FrontendPeers, Initiator};
 pub use attach_client::{AttachClient, AttachError, Description, Stamper};
+#[cfg(unix)]
+pub use attach_connect::{ATTACH_NAME, ConnectRefused, connect_attach};
 pub use check::{Accepted, Checker, ConnectionFacts, Signed};
 pub use client::{CallError, Client};
 pub use hello::Hello;

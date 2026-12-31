@@ -121,7 +121,9 @@ dependencies = [
  "fs-connection-local-contract",
  "fs-core-os",
  "fs-core-time",
+ "fs-core-value",
  "fs-os-unix-peer",
+ "tempfile",
 ]
 
 [[package]]
@@ -192,7 +194,7 @@ dependencies = [
 [[package]]
 name = "fs-os-unix-peer"
 version = "0.2.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-os-unix?rev=91b53fff499c7240d2eda2ebefe5078f1db3383c#91b53fff499c7240d2eda2ebefe5078f1db3383c"
+source = "git+https://github.com/FreeSynergy-Net/fs-os-unix?rev=d9b0f4da9bd973ec3a82c47033d8f1ae1569d95c#d9b0f4da9bd973ec3a82c47033d8f1ae1569d95c"
 dependencies = [
  "fs-core-os",
  "fs-core-time",
