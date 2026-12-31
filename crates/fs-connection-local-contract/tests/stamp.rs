@@ -16,8 +16,8 @@ fn a_stamp_keeps_every_field() {
         stamp.set_caller("person:ana");
         stamp.set_acting(Acting::Ai);
         stamp.set_seat("ai-seat");
-        stamp.set_delegated("person:ori");
-        stamp.set_principal("person:ori");
+        stamp.set_delegated("person:bea");
+        stamp.set_principal("person:bea");
         stamp.set_home("/home/ana");
         stamp.set_audience("fs-core-objects");
         stamp.reborrow().init_connection().set_lo(77);
@@ -39,11 +39,11 @@ fn a_stamp_keeps_every_field() {
     assert_eq!(stamp.get_acting().unwrap(), Acting::Ai);
     assert_eq!(
         stamp.get_delegated().unwrap().to_str().unwrap(),
-        "person:ori"
+        "person:bea"
     );
     assert_eq!(
         stamp.get_principal().unwrap().to_str().unwrap(),
-        "person:ori"
+        "person:bea"
     );
     assert_eq!(stamp.get_home().unwrap().to_str().unwrap(), "/home/ana");
     assert_eq!(

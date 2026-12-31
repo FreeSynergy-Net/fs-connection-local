@@ -19,8 +19,8 @@ fn parts() -> StampParts {
         caller: Reference::parse("person:ana").unwrap(),
         acting: Acting::Ai,
         seat: Some(ParticipantName::parse("ai-seat").unwrap()),
-        delegated: Some(Reference::parse("person:ori").unwrap()),
-        principal: Reference::parse("person:ori").unwrap(),
+        delegated: Some(Reference::parse("person:bea").unwrap()),
+        principal: Reference::parse("person:bea").unwrap(),
         origin_acting: Acting::Ai,
         origin_seat: Some(ParticipantName::parse("ai-seat").unwrap()),
         audience: HostName::parse("objects").unwrap(),
@@ -125,7 +125,7 @@ fn a_value_its_type_refuses_is_refused_on_reading() {
         // principal: a relative text is no reference
         (
             1 + (4 + 10) + (4 + 1) + (4 + 7) + (4 + 10),
-            "person-ori".to_owned(),
+            "person-bea".to_owned(),
         ),
         (
             1 + (4 + 10) + (4 + 1) + (4 + 7) + (4 + 10) + (4 + 10) + (4 + 1) + (4 + 7),
