@@ -15,7 +15,7 @@ unsafe_code = "forbid"
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fs_os_fake)'] }
 
 [dependencies]
-fs-connection-local-contract = { version = "0.1.0", path = "../fs-connection-local-contract" }
+fs-connection-local-contract = { version = "0.1.0", path = "../fs-connection-local-contract", registry = "freesynergy" }
 # The node of this build: the peer part measures the peer once, and `random` makes the connection id.
 capnp = "0.27"
 fs-core-os = { version = "0.2.0", registry = "freesynergy" }
