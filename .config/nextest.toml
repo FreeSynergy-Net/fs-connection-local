@@ -1,0 +1,5 @@
+# The repo's own nextest settings (read on top of the gate's configuration): the bench crate shows its output even when its test passes,
+# so the numbers of the call cost (p50 and p99) are in the log.
+[[profile.default.overrides]]
+filter = "package(fs-connection-local-bench)"
+success-output = "immediate"
