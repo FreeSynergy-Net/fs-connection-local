@@ -22,11 +22,11 @@ fn word(module: &str, word: &str) -> StampedWord {
 
 fn stamp(bound: Option<StampedWord>) -> Stamp {
     Stamp::from_parts(StampParts {
-        caller: Reference::parse("person:kal").unwrap(),
+        caller: Reference::parse("person:ana").unwrap(),
         acting: Acting::Ai,
         seat: Some(ParticipantName::parse("ai-seat").unwrap()),
         delegated: None,
-        principal: Reference::parse("person:kal").unwrap(),
+        principal: Reference::parse("person:ana").unwrap(),
         origin_acting: Acting::Ai,
         origin_seat: Some(ParticipantName::parse("ai-seat").unwrap()),
         audience: HostName::parse("objects").unwrap(),

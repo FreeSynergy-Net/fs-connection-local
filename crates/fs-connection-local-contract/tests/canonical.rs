@@ -15,7 +15,7 @@ fn ticks(millis: u64) -> Ticks {
 
 fn parts() -> StampParts {
     StampParts {
-        caller: Reference::parse("person:kal").unwrap(),
+        caller: Reference::parse("person:ana").unwrap(),
         acting: Acting::Ai,
         seat: Some(ParticipantName::parse("ai-seat").unwrap()),
         delegated: Some(Reference::parse("person:ori").unwrap()),
@@ -23,7 +23,7 @@ fn parts() -> StampParts {
         origin_acting: Acting::Ai,
         origin_seat: Some(ParticipantName::parse("ai-seat").unwrap()),
         audience: HostName::parse("objects").unwrap(),
-        home: Some(Reference::parse("file:///home/kal").unwrap()),
+        home: Some(Reference::parse("file:///home/ana").unwrap()),
         peer: PeerFacts {
             user: fs_core_os::UserId::from_unix_uid(1000),
             pid: 4242,
@@ -47,10 +47,10 @@ fn sample() -> Stamp {
 
 /// The bytes of `sample()`, field by field behind a four-byte length (see the module doc of `canonical`). The layout is the
 /// one of `fs-door-stamp/3`: the peer user is the text `unix:1000`, the start of the process is its 8 bytes.
-const GOLDEN: &str = "030000000a706572736f6e3a6b616c00000001010000000761692d736561740000000a706572736f6e3a6f72690000000a706572736f6e3a6f726900000001010000000761692d73656174000000076f626a656374730000001066696c653a2f2f2f686f6d652f6b616c00000010abababababababababababababababab00000009756e69783a31303030000000040000109200000008000000000000006300000006626f6f742d350000000800000000000003e80000000800000000000497c800000008000000000000000c00000000000000100102030405060708090a0b0c0d0e0f100000000000000000";
+const GOLDEN: &str = "030000000a706572736f6e3a616e6100000001010000000761692d736561740000000a706572736f6e3a6f72690000000a706572736f6e3a6f726900000001010000000761692d73656174000000076f626a656374730000001066696c653a2f2f2f686f6d652f616e6100000010abababababababababababababababab00000009756e69783a31303030000000040000109200000008000000000000006300000006626f6f742d350000000800000000000003e80000000800000000000497c800000008000000000000000c00000000000000100102030405060708090a0b0c0d0e0f100000000000000000";
 
 /// The same stamp bound to the command `workflow/list` (a field of 13 bytes where `GOLDEN` has an empty one).
-const GOLDEN_WORD: &str = "030000000a706572736f6e3a6b616c00000001010000000761692d736561740000000a706572736f6e3a6f72690000000a706572736f6e3a6f726900000001010000000761692d73656174000000076f626a656374730000001066696c653a2f2f2f686f6d652f6b616c00000010abababababababababababababababab00000009756e69783a31303030000000040000109200000008000000000000006300000006626f6f742d350000000800000000000003e80000000800000000000497c800000008000000000000000c0000000d776f726b666c6f772f6c697374000000100102030405060708090a0b0c0d0e0f100000000000000000";
+const GOLDEN_WORD: &str = "030000000a706572736f6e3a616e6100000001010000000761692d736561740000000a706572736f6e3a6f72690000000a706572736f6e3a6f726900000001010000000761692d73656174000000076f626a656374730000001066696c653a2f2f2f686f6d652f616e6100000010abababababababababababababababab00000009756e69783a31303030000000040000109200000008000000000000006300000006626f6f742d350000000800000000000003e80000000800000000000497c800000008000000000000000c0000000d776f726b666c6f772f6c697374000000100102030405060708090a0b0c0d0e0f100000000000000000";
 
 fn hex(bytes: &[u8]) -> String {
     use std::fmt::Write;
@@ -87,7 +87,7 @@ fn every_acting_round_trips_and_an_unknown_one_is_refused() {
         assert_eq!(decode(&encode(&stamp).unwrap()).unwrap().acting(), acting);
     }
     let mut bytes = encode(&sample()).unwrap();
-    let at = 1 + 4 + "person:kal".len() + 4;
+    let at = 1 + 4 + "person:ana".len() + 4;
     bytes[at] = 4;
     assert_eq!(decode(&bytes), Err(StampError::UnknownActing));
 }

@@ -16,7 +16,7 @@ fn ticks(millis: u64) -> Ticks {
 
 fn parts() -> StampParts {
     StampParts {
-        caller: Reference::parse("person:kal").unwrap(),
+        caller: Reference::parse("person:ana").unwrap(),
         acting: Acting::Ai,
         seat: Some(ParticipantName::parse("ai-seat").unwrap()),
         delegated: Some(Reference::parse("person:ori").unwrap()),
@@ -24,7 +24,7 @@ fn parts() -> StampParts {
         origin_acting: Acting::Ai,
         origin_seat: Some(ParticipantName::parse("ai-seat").unwrap()),
         audience: HostName::parse("objects").unwrap(),
-        home: Some(Reference::parse("file:///home/kal").unwrap()),
+        home: Some(Reference::parse("file:///home/ana").unwrap()),
         peer: PeerFacts {
             user: fs_core_os::UserId::from_unix_uid(1000),
             pid: 4242,
@@ -85,7 +85,7 @@ fn an_over_long_field_is_refused_both_ways() {
     });
     assert_eq!(encode(&stamp), Err(StampError::FieldTooLong));
     let mut bytes = encode(&sample()).unwrap();
-    let at = 1 + 4 + "person:kal".len();
+    let at = 1 + 4 + "person:ana".len();
     bytes[at..at + 4].copy_from_slice(&u32::MAX.to_be_bytes());
     assert_eq!(decode(&bytes), Err(StampError::FieldTooLong));
 }
@@ -120,7 +120,7 @@ fn text_must_be_text() {
 fn a_value_its_type_refuses_is_refused_on_reading() {
     // caller: a relative text is no reference; seat: upper case is no participant name; audience: no kebab word.
     for (field_start, bad) in [
-        (1, "person-kal".to_owned()),
+        (1, "person-ana".to_owned()),
         (1 + (4 + 10) + (4 + 1), "AI-SEAT".to_owned()),
         // principal: a relative text is no reference
         (
