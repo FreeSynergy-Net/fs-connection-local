@@ -14,9 +14,10 @@ use fs_connection_local_contract::{
 
 use crate::{CallError, Client, Signed};
 
-/// Gets the stamp of ONE call from the door: bound to this connection and to the bytes of the call.
+/// Gets the stamp of ONE call from the door: bound to this connection (the host checks the stamp against the facts of the connection only; it
+/// reads no body bytes for the check, so `body` may be unused by a stamper).
 pub trait Stamper {
-    /// The stamp for `body` on `connection`, or `None` when the door gives none.
+    /// The stamp for `connection` (and, if the stamper wishes, `body`), or `None` when the door gives none.
     fn stamp(&mut self, connection: ConnectionId, body: &[u8]) -> Option<Signed>;
 }
 
