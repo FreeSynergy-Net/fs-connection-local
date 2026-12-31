@@ -52,8 +52,14 @@ fn an_entry_replaced_by_a_link_to_a_live_socket_is_refused_and_never_reached() {
         .private_folder()
         .open_private(dir.path(), &FolderOwner::ThisUser)
         .expect("private folder");
-    let target = dir.path().join("elsewhere.sock");
-    let live = UnixListener::bind(&target).expect("bind");
+    // the bench path can pass the socket address limit in a deep checkout: bind through the open folder, as the node does
+    let held = std::fs::File::open(dir.path()).expect("open the bench");
+    let held_path = format!(
+        "/proc/self/fd/{}/e.sock",
+        std::os::fd::AsRawFd::as_raw_fd(&held)
+    );
+    let live = UnixListener::bind(&held_path).expect("bind");
+    let target = dir.path().join("e.sock");
     live.set_nonblocking(true).expect("nonblocking");
     std::os::unix::fs::symlink(&target, dir.path().join(ATTACH_NAME)).expect("link");
     assert_eq!(code(connect_attach(&folder, NoStamp)), "wrong-kind");
