@@ -1,0 +1,14 @@
+[package]
+name = "fs-connection-local-bench"
+description = "The call cost of the connector, measured three ways (a plain call, the in-process pair, a second process over the socket); not published, its test prints the numbers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+fs-connection-local = { path = "../fs-connection-local" }
+fs-connection-local-contract = { path = "../fs-connection-local-contract" }
+fs-core-os = { version = "0.2.0", registry = "freesynergy" }
+fs-os-unix-peer = { version = "0.2.0", registry = "freesynergy" }

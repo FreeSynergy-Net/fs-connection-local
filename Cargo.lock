@@ -127,6 +127,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-connection-local-bench"
+version = "0.1.0"
+dependencies = [
+ "fs-connection-local",
+ "fs-connection-local-contract",
+ "fs-core-os",
+ "fs-os-unix-peer",
+]
+
+[[package]]
 name = "fs-connection-local-contract"
 version = "0.1.0"
 dependencies = [
