@@ -115,7 +115,7 @@ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 
 [[package]]
 name = "fs-connection-local"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "capnp",
  "fs-connection-local-contract",
@@ -128,7 +128,7 @@ dependencies = [
 
 [[package]]
 name = "fs-connection-local-bench"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "fs-connection-local",
  "fs-connection-local-contract",
@@ -138,7 +138,7 @@ dependencies = [
 
 [[package]]
 name = "fs-connection-local-contract"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "capnp",
  "fs-core-command",

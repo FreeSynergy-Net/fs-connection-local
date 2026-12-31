@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Fixed (AI-written, Claude Sonnet 5.5): the dependency of `fs-connection-local` on `fs-connection-local-contract` names `registry = "freesynergy"`; without it the package step looked for the contract in crates.io. The tag `v0.1.0` was pushed but its release run failed at that step, so 0.1.0 was never released and is in no registry index; 0.1.1 is the first release of this repository (the notes of 0.1.0 below are its content).
+
 ## 0.1.0
 
 First release of this repository. It starts from the crates of the former repo `fs-core-connector`, which was never tagged (no release of those crates exists); the crates were renamed without alias or re-export, so the entries below, oldest last, are the history of this one first release.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Changed (AI-written, Claude Sonnet 5.5): the version follows the workspace (0.1.1); the crate itself is unchanged. The tag `v0.1.0` was never released (the package step of the repository failed on the registry key of the dependent crate), so 0.1.1 is the first release; the notes of 0.1.0 below are its content.
+
 ## 0.1.0
 
 - Added (AI-written, Claude Sonnet 5.5; security class): `Described.documentBytes @3 :Data` (append-only; the capability `document @2` cannot cross the byte wire and is never set there) with the bound `MAX_DOCUMENT_BYTES` (768 KiB, so the answer fits one frame) and `described_results`, the one writer (a description over the bound, or a program name or version that is empty or over 128 bytes, is refused, never cut); the generated code follows from the regenerate tool (the other six generated files are unchanged).
