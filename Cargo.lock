@@ -4,9 +4,9 @@ version = 4
 
 [[package]]
 name = "bitflags"
-version = "2.13.3"
+version = "2.13.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3b5a669bcc736fea33ebf6dd91582933f8a3a409fec6b08e0a36d401736a86a6"
+checksum = "c2d47281998f4d2ec3a63acf067df95af90e24463102b0e318f2bc3a979722cf"
 
 [[package]]
 name = "block-buffer"
@@ -174,7 +174,8 @@ dependencies = [
 [[package]]
 name = "fs-core-os"
 version = "0.2.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-core-os?rev=d9f600261cde74c52e7e8359bd75d9170fa6e868#d9f600261cde74c52e7e8359bd75d9170fa6e868"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
+checksum = "50a42cb8be44d68e21d3d5e3bf0b530f8d4bcc4462548e6840a6d402c3b072f8"
 dependencies = [
  "fs-core-time",
  "fs-core-value",
@@ -204,7 +205,8 @@ dependencies = [
 [[package]]
 name = "fs-os-unix-peer"
 version = "0.2.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-os-unix?rev=d9b0f4da9bd973ec3a82c47033d8f1ae1569d95c#d9b0f4da9bd973ec3a82c47033d8f1ae1569d95c"
+source = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
+checksum = "6e0fad32839199e4215ea12b7b05af0082ab196bd0ab09cab25c440827a11e76"
 dependencies = [
  "fs-core-os",
  "fs-core-time",
@@ -365,9 +367,9 @@ dependencies = [
 
 [[package]]
 name = "syn"
-version = "3.0.12"
+version = "3.0.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5"
+checksum = "eb102dd243519ded5f695c9d8e4dcf10756668fc35e65f6ed224d41b6f616c01"
 dependencies = [
  "proc-macro2",
  "quote",
