@@ -1,6 +1,6 @@
 //! One call, three ways: (a) a plain call of the handler trait inside one item, (b) `in_process()` with `Client::call` and the serve loop,
 //! (c) a second process over the socket path. 64 B and 64 KiB bodies, 10 000 calls each; the test prints p50 and p99 and asserts only that
-//! every call was answered with its own body. There is no timing threshold: the numbers are read by a person (ADR 0104).
+//! every call was answered with its own body. There is no timing threshold: the numbers are read by a person (the lead card of the module placement in fs-core-module).
 //!
 //! Pattern: Table of measurements. The test checker lives here (a stamp is the connection id then the pid of the peer, as the real door
 //! binds one); it is not part of the connector.
