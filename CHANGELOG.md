@@ -1,17 +1,14 @@
 # Changelog
 
-## Unreleased (rename)
+## 0.1.0
+
+First release of this repository. It starts from the crates of the former repo `fs-core-connector`, which was never tagged (no release of those crates exists); the crates were renamed without alias or re-export, so the entries below, oldest last, are the history of this one first release.
 
 - Added (AI-assisted by Claude Sonnet 5.5; not published): the crate `fs-connection-local-bench`: its test `call_cost` measures one call three ways (a plain trait call, `in_process()` with `Client::call`, a second process over the socket) with 64 B and 64 KiB bodies, 10 000 calls each, and prints p50 and p99; no timing threshold. The test checker lives in the bench crate.
 - Changed (AI-written, Claude Sonnet 5.5; breaking, security class): the stamp is `fs-door-stamp/3` (version byte 3). The peer user is the text of `UserId::to_text` (`unix:<id>` or `sid:<hex>`), read back with `UserId::from_text` (anything that is not exactly what `to_text` writes is `BadValue`), and the peer start is the 8 bytes of the opaque `ProcessStart` (it is no longer boot ticks); the contract of `fs-core-os` holds a Windows peer. `schema/stamp.capnp` carries them (`Peer { user, pid, processStart }`) and gains `word`, `programPackage` and `programVersion` (the canonical bytes had them already); the generated code is regenerated. `ConnectionFacts` and `Accepted` are no longer `Copy` (a user is not a number). `fs-door-stamp/2` is refused by every reader.
 - Changed (BREAKING, AI-written, Claude Sonnet 5.5): the crates of the old repo `fs-core-connector` are renamed without alias or re-export: `fs-core-connector` is now `fs-connection-local`, `fs-core-contract` is now `fs-connection-local-contract`, `fs-core-contract-regenerate` is now `fs-connection-local-contract-regenerate`. `fs-core-install-plan` left for the repo `fs-module-packages` (crate `fs-packages-install-plan`). Version stays 0.1.0 (nothing was tagged). The lines below keep the old names as history.
 
-## Unreleased (OS split)
-
 - Removed (BREAKING, AI-written, Claude Sonnet 5.5): the crate `fs-core-os` leaves this repo. Its platform-free part is `fs-core-os` 0.1.0 (repo `fs-os`), its Unix and Linux part is `fs-os-unix-peer` 0.1.0 (repo `fs-os-unix`). `PeerFacts` moved from `fs-core-contract` to `fs-core-os`; `fs-core-contract` has no `PeerFacts` any more and `Stamp` carries the one of `fs-core-os`. `fs-core-connector` and `fs-core-install-plan` depend on the new crates by their new names; the fake cfg is `fs_os_fake` (was `fs_core_os_fake`). No re-export of the old names.
-
-## 0.1.0
-
 - `fs-core-contract` (AI-written, Claude Sonnet 5.5): `hello_answer(level, provider)` is the encoded Ok answer of the word `hello` as a module writes it, and `read_hello_answer(body)` reads it as the host does (`HelloAnswerError`: wire, problem, unreadable, trailing, bad-provider; the provider must be a short name of 1..=64 bytes of ASCII letters, digits, `-`, `_`, `.`, and no byte may follow the one message); every module, host and test fake uses these two, nobody writes the `hello_results` message by hand.
 - In-process connection (AI-written, Claude Sonnet 5.5; security class): `fs_core_connector::in_process()` makes one connection with both ends in this process: a local socket pair whose host end is accepted by the SAME `accept` (the kernel's facts of its own end) and served by the SAME `serve` loop (same hello, same stamp check of each call, same refusals, handler sees only `Verified`). Unix only; a family without a peer part refuses (fail closed). Rows: `tests/in_process_rows.rs` runs one suite over the pair and over a listening socket path.
 - New crate `fs-core-install-plan` (AI-written, Claude Sonnet 5.5; security class): the plan of one install (format `fs-install-plan/1`, the writer `PlanDraft`, the reader `InstallPlan::read(id, bytes)`, the source key `RepoId`); the plan id is the content address `PlanId::of_plan`, so a changed byte is another id. It reads TOML through `fs-core-format-toml`.
